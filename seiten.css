@@ -1,0 +1,88 @@
+/* Termivox: Ergänzung zu index-neu.css und bestellen-neu.css für die Live-Seiten.
+   Kopf, Menü und Fußzeile haben das Markup der bisherigen Live-Seite (script.js steuert das Handy-Menü),
+   hier bekommen sie das neue Aussehen. Dazu Stile für Bausteine, die von der bisherigen Live-Seite
+   übernommen wurden (FAQ, Beispielgespräche, Vergleichstabelle usw.), und die Markierung [PRÜFEN]. */
+
+[hidden]{display:none!important}
+main:focus{outline:none}
+
+/* Markierung für Stellen, die noch geprüft werden müssen */
+.pruefen{display:inline-block;margin-right:6px;padding:0 6px;border-radius:6px;background:#FFD27A;color:#2A1A00;font:700 13px/1.6 var(--fb);letter-spacing:0;vertical-align:baseline;-webkit-text-fill-color:#2A1A00}
+
+/* ---------- Zurück-Link ---------- */
+.zurueck-leiste{display:flex;flex-wrap:wrap;gap:0 22px;max-width:1200px;margin:0 auto;padding:4px 24px 0}
+.zurueck{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--mut);font-size:15px;font-weight:500;text-decoration:none}
+.zurueck:hover{color:#fff}
+
+/* ---------- Kopf (schwebende Leiste) und Menü ---------- */
+.navw{position:sticky;top:12px;z-index:30;padding:0 16px;margin:6px 0 0}
+.navw .nav{position:relative;max-width:1152px;margin:0 auto;border-radius:22px;padding:0 10px 0 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:66px;background:rgba(9,15,32,.86);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 20px 50px -20px rgba(0,0,0,.7)}
+.navw .logo{font:800 22px var(--fh);letter-spacing:-.03em;flex:none;padding:0}
+.logo-dot{flex:none;width:30px;height:30px;border-radius:9px;background:var(--acc);box-shadow:0 4px 0 var(--acc-d);display:inline-block}
+.nav-links ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.navw .nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;color:var(--mut2);font:500 15px var(--fb);text-decoration:none}
+.navw .nav-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.navw .nav-links a.on,.navw .nav-links a[aria-current=page]{color:#fff;background:rgba(255,255,255,.1)}
+.nav-extra{display:none}
+.nav-act{display:flex;gap:10px;align-items:center}
+/* Knöpfe im Kopf: btn-s heißt hier "klein", btn-g "Rahmen" (Klassen der bisherigen Live-Seite) */
+.navw .nav .btn{min-height:44px;padding:0 18px;border-radius:12px;font:600 15px var(--fb);box-shadow:none}
+.navw .nav .btn-p{background:var(--acc);color:#06101F;border:0;box-shadow:0 5px 0 var(--acc-d)}
+.navw .nav .btn-p:hover{color:#06101F;box-shadow:0 7px 0 var(--acc-d)}
+.navw .nav .btn-g{background:rgba(255,255,255,.06);color:var(--tx);border:1px solid rgba(255,255,255,.18)}
+.navw .nav .btn-g:hover{color:#fff;background:rgba(255,255,255,.11)}
+.menu-btn{display:none;align-items:center;gap:10px;min-height:44px;min-width:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);color:var(--tx);font:600 15px var(--fb);cursor:pointer}
+.menu-ic{display:flex;flex-direction:column;gap:4px;width:18px}
+.menu-ic i{display:block;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
+.menu-btn[aria-expanded="true"] .menu-ic i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] .menu-ic i:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] .menu-ic i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media (max-width:1000px){
+  .navw .nav{padding:0 8px 0 16px;gap:8px}
+  .menu-btn{display:inline-flex;order:3}
+  .nav-act{margin-left:auto}
+  .nav-links{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;padding:10px;border-radius:22px;background:rgba(9,15,32,.98);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+  .nav-links.open{display:block}
+  .nav-links ul{flex-direction:column;gap:4px}
+  .navw .nav-links a{display:flex;min-height:48px;padding:0 18px;font-size:17px;border-radius:14px}
+}
+@media (max-width:620px){
+  .nav-act{display:none}
+  .menu-btn{margin-left:auto}
+  .nav-extra{display:flex;flex-wrap:wrap;gap:8px;padding:10px 8px 6px;margin-top:6px;border-top:1px solid rgba(255,255,255,.1)}
+  .nav-extra .btn{flex:1 1 auto}
+  .zurueck-leiste{padding:4px 16px 0}
+}
+/* Erster Abschnitt unter dem schwebenden Kopf */
+.navw + main{padding-top:24px}
+
+/* ---------- Fußzeile (Markup der bisherigen Live-Seite) ---------- */
+.foot{margin-top:20px}
+.foot>.wrap>.foot-g{padding-left:0;padding-right:0}
+.foot>.wrap>.foot-b{padding-left:0;padding-right:0;padding-bottom:12px}
+.foot .logo{font:800 20px var(--fh);letter-spacing:-.03em}
+.foot .logo-dot{width:26px;height:26px;border-radius:8px}
+.foot-hinweis{margin:8px 0 18px;color:var(--mut);font-size:14px}
+.giant{display:block;width:100%;height:auto;margin-top:12px;user-select:none}
+.giant text{font-family:var(--fh);font-weight:900;font-size:226px;letter-spacing:-.06em}
+
+/* ---------- Kleine Bausteine der bisherigen Live-Seite ---------- */
+.ilink{display:inline-block;padding:11px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8CC4FF}
+.eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 14px var(--acc)}
+
+/* FAQ mit Aufklapp-Knöpfen (script.js: nur eine Antwort offen) */
+.faq{max-width:860px;margin:24px 0 0;display:flex;flex-direction:column;gap:12px}
+.fq{border-radius:22px}
+.fq h3{margin:0;font:inherit;letter-spacing:0}
+.fq-b{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:14px 26px;background:none;border:0;border-radius:22px;color:#fff;font:600 18px/1.35 var(--fb);text-align:left;cursor:pointer}
+.fq-a{padding:0 26px 22px;color:var(--mut2);line-height:1.7;font-size:17px}
+.fq-a p{margin:0}
+.fq-ic{flex:none;transition:transform .3s;color:#8CC4FF}
+.fq-b[aria-expanded="true"] .fq-ic{transform:rotate(45deg)}
+.hilfe-h{font-family:var(--fh);font-size:clamp(22px,3vw,30px);font-weight:800;color:#fff;letter-spacing:-.02em;margin:48px 0 0}
+.hilfe-faq .hilfe-h:first-of-type{margin-top:0}
+@media (max-width:620px){
+  .fq-b{padding:14px 18px;font-size:17px}
+  .fq-a{padding:0 18px 20px}
+}
