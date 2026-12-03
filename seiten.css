@@ -182,3 +182,26 @@ main [id]{scroll-margin-top:100px}
   .vs>div{padding:26px 20px}
   .steps{grid-template-columns:1fr}
 }
+
+/* Preise: Vergleichstabelle (am Handy als Karten) */
+.tbw{overflow-x:auto;margin-top:34px;padding-bottom:6px;border-radius:26px}
+.tbw-hint{display:none;margin-top:24px;color:var(--mut);font-size:14px}
+.tbl{width:100%;min-width:780px;border-collapse:separate;border-spacing:0;border-radius:26px;overflow:hidden}
+.tbl th,.tbl td{padding:16px 22px;font-size:15.5px;border-bottom:1px solid rgba(255,255,255,.1);text-align:center;color:var(--mut2);font-weight:400}
+.tbl tr:last-child>*{border-bottom:0}
+.tbl tbody th{text-align:left;color:#fff}
+.tbl thead>tr>*{font-family:var(--fh);font-weight:800;font-size:19px;background:rgba(255,255,255,.05);color:#fff}
+.tbl col.c1{width:30%}
+.tbl .yes{color:var(--mint);font-weight:700;font-size:18px}
+.tbl .no{color:rgba(255,255,255,.45)}
+@media (max-width:640px){
+  .tbw{overflow:visible;margin-top:24px;padding-bottom:0}
+  .tbl{min-width:0;display:block;background:none;border:0;border-radius:0;overflow:visible}
+  .tbl caption{display:block}
+  .tbl colgroup,.tbl thead{display:none}
+  .tbl tbody{display:block}
+  .tbl tbody tr{display:block;margin-bottom:12px;padding:14px 16px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025))}
+  .tbl tbody th{display:block;padding:0 0 8px;border:0;font-family:var(--fh);font-size:18px;font-weight:800}
+  .tbl tbody td{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:8px 0;border:0;border-top:1px solid rgba(255,255,255,.1);font-size:15px;text-align:right}
+  .tbl tbody td::before{content:attr(data-label);flex:none;color:#fff;font-size:15px;font-weight:600;text-align:left}
+}
