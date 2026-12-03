@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termivox bestellen – Der erste Monat ist kostenlos</title>
+<meta name="description" content="Termivox in drei Schritten bestellen: Angaben, Tarif, Bestellung. Der erste Monat ist kostenlos.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#060913">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='2' width='12' height='12' rx='3' fill='%234DA3FF'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="index-neu.css">
+<link rel="stylesheet" href="bestellen-neu.css">
+<script src="bestellen-neu.js" defer></script>
+</head>
+<body>
+<!-- TESTSEITE Bestellung (Kopf, Fuß und Stil wie index-neu.html). Nicht live. -->
+<div class="page">
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<div class="prog" aria-hidden="true"></div>
+
+<div class="topbar">Jetzt bestellen: Der erste Monat ist kostenlos.</div>
+
+<header class="wrap head">
+  <a class="logo" href="index.html" aria-label="Termivox – Startseite">
+    <span class="logo-mark" aria-hidden="true"></span>
+    <span class="h" style="font-weight:800;font-size:22px">Termivox</span>
+  </a>
+  <nav class="nav" aria-label="Hauptmenü">
+    <a href="funktionen.html">Funktionen</a><a href="branchen.html">Branchen</a><a href="preise.html">Preise</a><a href="demo.html">Demo</a><a href="dashboard.html">Login</a>
+  </nav>
+  <a class="btn btn-p btn-sm" href="bestellen.html" aria-current="page">Jetzt bestellen</a>
+</header>
+
+<main id="inhalt" tabindex="-1">
+
+<section class="bs-hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap bs-in">
+    <div class="bs-txt">
+      <div class="badge">Bestellen</div>
+      <h1 class="h bs-h1">Der erste Monat ist <span class="shimmer">kostenlos.</span></h1>
+      <p class="lead">In drei Schritten zu Ihrem Assistenten: Angaben, Tarif, Bestellung. Wir richten alles persönlich für Sie ein.</p>
+      <ul class="bs-check">
+        <li>Im ersten Monat wird nichts abgebucht</li>
+        <li>Persönliche Einrichtung durch uns</li>
+        <li>Kündbar mit einem Monat Frist zum Monatsende</li>
+      </ul>
+      <a class="bs-try" href="index.html#testen">Erst ausprobieren: Ihr Assistent in 60 Sekunden</a>
+    </div>
+
+    <div class="glass bs-card">
+      <ol class="bs-prog" aria-label="Fortschritt">
+        <li id="pg-1" aria-current="step"><span class="bs-num" aria-hidden="true">1</span>Angaben</li>
+        <li id="pg-2"><span class="bs-num" aria-hidden="true">2</span>Tarif</li>
+        <li id="pg-3"><span class="bs-num" aria-hidden="true">3</span>Bestellung</li>
+      </ol>
+
+      <!-- Schritt 1 -->
+      <!-- method="post": Falls das Skript noch nicht geladen ist, landen die Angaben nie in der Adresszeile. -->
+      <form class="bs-step" id="schritt-1" method="post" action="#" novalidate autocomplete="on">
+        <h2 class="h bs-h2" tabindex="-1">Ihre Angaben</h2>
+        <label class="ta-f"><span>Name des Betriebs</span><input type="text" id="f-betrieb" name="betrieb" maxlength="80" autocomplete="organization" required></label>
+        <label class="ta-f"><span>Branche</span>
+          <select id="f-branche" name="branche" required>
+            <option value="">Bitte wählen</option>
+            <option>Friseursalon</option>
+            <option>Kosmetikstudio</option>
+            <option>Nagelstudio</option>
+            <option>Massage</option>
+            <option>Physiotherapie</option>
+            <option>Handwerk</option>
+            <option>Praxis</option>
+            <option>Fitnessstudio</option>
+            <option>Autowerkstatt</option>
+            <option>Anderes</option>
+          </select>
+        </label>
+        <label class="ta-f"><span>Ort</span><input type="text" id="f-ort" name="ort" maxlength="60" autocomplete="address-level2" required></label>
+        <label class="ta-f"><span>Ansprechperson</span><input type="text" id="f-person" name="ansprechperson" maxlength="80" autocomplete="name" required></label>
+        <label class="ta-f"><span>E-Mail</span><input type="email" id="f-email" name="email" maxlength="120" autocomplete="email" inputmode="email" required></label>
+        <label class="ta-f"><span>Telefon</span><input type="tel" id="f-tel" name="telefon" maxlength="40" autocomplete="tel" inputmode="tel" required></label>
+        <div class="bs-hp" aria-hidden="true">
+          <label for="f-website">Website</label>
+          <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <label class="bs-cb"><input type="checkbox" id="f-unternehmer"><span>Ich bestelle als Unternehmer für meinen Betrieb.</span></label>
+        <label class="bs-cb"><input type="checkbox" id="f-datenschutz"><span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen.</span></label>
+        <p class="bs-err" id="err-1" role="alert"></p>
+        <button class="btn btn-p" type="submit">Weiter zur Tarifwahl</button>
+      </form>
+
+      <!-- Schritt 2 -->
+      <div class="bs-step" id="schritt-2" hidden>
+        <h2 class="h bs-h2" tabindex="-1" id="t-tarif">Tarif wählen</h2>
+        <div class="bs-tarife" role="group" aria-labelledby="t-tarif">
+          <button type="button" class="bs-tarif" data-tarif="starter" aria-pressed="false">
+            <span class="bs-t-kopf"><span class="h bs-t-name">Starter</span><span class="h bs-t-preis">49 €<small>/Monat</small></span></span>
+            <span class="bs-t-x">Für kleine Betriebe: KI-Chat rund um die Uhr, Buchen, Verschieben, Absagen, ein Kalender, ein Mitarbeiter.</span>
+          </button>
+          <button type="button" class="bs-tarif" data-tarif="professional" aria-pressed="true">
+            <span class="hot-badge bs-empf">Empfohlen</span>
+            <span class="bs-t-kopf"><span class="h bs-t-name">Professional</span><span class="h bs-t-preis">89 €<small>/Monat</small></span></span>
+            <span class="bs-t-x">Mehrere Mitarbeiter mit eigenen Kalendern, Alternativvorschläge bei belegten Terminen, Stammkunden-Gedächtnis.</span>
+          </button>
+          <button type="button" class="bs-tarif" data-tarif="business" aria-pressed="false">
+            <span class="bs-t-kopf"><span class="h bs-t-name">Business</span><span class="h bs-t-preis">149 €<small>/Monat</small></span></span>
+            <span class="bs-t-x">Für größere Unternehmen: automatische Warteliste, Stammkunden-Gedächtnis, persönliche Einrichtung.</span>
+          </button>
+        </div>
+        <p class="bs-box" aria-live="polite">Monat 1: 0 €. Ab Monat 2: <span class="js-preis">89</span> € plus einmalig 99 € Einrichtung. Danach <span class="js-preis">89</span> € im Monat. Kündbar mit einem Monat Frist zum Monatsende.</p>
+        <div class="bs-btns">
+          <button class="btn btn-s" type="button" data-zurueck="1">Zurück</button>
+          <button class="btn btn-p" type="button" id="weiter-3">Weiter zur Bestellung</button>
+        </div>
+      </div>
+
+      <!-- Schritt 3 -->
+      <div class="bs-step" id="schritt-3" hidden>
+        <h2 class="h bs-h2" tabindex="-1">Bestellung prüfen</h2>
+        <dl class="bs-sum">
+          <div><dt>Betrieb</dt><dd id="s-betrieb"></dd></div>
+          <div><dt>Ort</dt><dd id="s-ort"></dd></div>
+          <div><dt>Branche</dt><dd id="s-branche"></dd></div>
+          <div><dt>Ansprechperson</dt><dd id="s-person"></dd></div>
+          <div><dt>E-Mail</dt><dd id="s-email"></dd></div>
+          <div><dt>Telefon</dt><dd id="s-tel"></dd></div>
+          <div><dt>Tarif und Preis</dt><dd id="s-tarif"></dd></div>
+        </dl>
+        <ul class="bs-box bs-plan">
+          <li><strong>Heute: 0 €</strong></li>
+          <li>Monat 1: kostenlos, es wird nichts abgebucht</li>
+          <li>Monat 2: <span class="js-preis">89</span> € plus einmalig 99 € Einrichtung</li>
+          <li>Ab Monat 3: <span class="js-preis">89</span> € im Monat</li>
+        </ul>
+        <p class="bs-klein">Alle Preise ohne Umsatzsteuer, es gilt die Kleinunternehmerregelung nach § 19 UStG. Zahlung über PayPal. Kündbar mit einem Monat Frist zum Monatsende.</p>
+        <label class="bs-cb"><input type="checkbox" id="f-agb"><span>Ich habe die <a href="agb.html" target="_blank" rel="noopener">AGB</a> gelesen und akzeptiere sie.</span></label>
+        <p class="bs-err" id="err-3" role="alert"></p>
+        <div class="bs-btns">
+          <button class="btn btn-s" type="button" data-zurueck="2">Zurück</button>
+          <!-- Sichtbarer PayPal-Knopf (paypal.Buttons) mit PayPals eigener Beschriftung; bis er geladen ist, ein Ersatzknopf. -->
+          <div class="pp-knopf" id="pp-knopf">
+            <button class="btn btn-p pp-label" type="button" id="pp-label" aria-disabled="true">Mit PayPal bestellen · heute 0 €</button>
+            <p class="pp-cap">Mit PayPal bestellen · heute 0 €</p>
+            <div class="pp-overlay" id="pp-overlay"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Schritt 4 -->
+      <div class="bs-step bs-danke" id="schritt-4" hidden>
+        <div class="bs-haken" aria-hidden="true"></div>
+        <h2 class="h bs-h2" tabindex="-1" id="d-titel"></h2>
+        <p class="bs-d-x" id="d-text"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec" aria-labelledby="weiter-titel">
+  <h2 class="h bs-h2big" id="weiter-titel">So geht es nach der Bestellung weiter</h2>
+  <div class="bs-ablauf">
+    <div class="glass bs-a"><span class="h bs-a-n" aria-hidden="true">1</span><h3 class="h bs-a-t">Bestellen</h3><p>Sie geben Ihre Angaben ein, wählen Ihren Tarif und bestellen über PayPal.</p></div>
+    <div class="glass bs-a"><span class="h bs-a-n" aria-hidden="true">2</span><h3 class="h bs-a-t">Wir richten ein</h3><p>Wir melden uns, klären Leistungen, Zeiten und Team und richten Kalender, Assistent und Chat-Link ein.</p></div>
+    <div class="glass bs-a"><span class="h bs-a-n" aria-hidden="true">3</span><h3 class="h bs-a-t">Erster Monat läuft</h3><p>Ihr Assistent beantwortet Anfragen. Im ersten Monat wird nichts abgebucht.</p></div>
+  </div>
+  <div class="glass bs-doku">
+    <h2 class="h bs-doku-t">Zur Bestellung gehören zwei Dokumente.</h2>
+    <ul>
+      <li><a href="agb.html">Allgemeine Geschäftsbedingungen</a>: Sie regeln Tarife, Laufzeit und Kündigung.</li>
+      <li><strong>Vertrag zur Datenverarbeitung</strong>: Er regelt, wie wir mit den Daten Ihrer Kunden umgehen.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-g">
+    <div class="foot-about">
+      <a class="logo" href="index.html" aria-label="Termivox – Startseite"><span class="logo-mark" aria-hidden="true"></span><span class="h" style="font-weight:800;font-size:18px">Termivox</span></a>
+      <p>Der KI-Terminassistent, der Anfragen beantwortet, während Sie arbeiten.</p>
+    </div>
+    <nav aria-labelledby="fh-produkt">
+      <h2 class="foot-h" id="fh-produkt">Produkt</h2>
+      <ul class="foot-l">
+        <li><a href="funktionen.html">Funktionen</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="branchen.html">Branchen</a></li>
+        <li><a href="preise.html">Preise</a></li>
+        <li><a href="bestellen.html">Pilotprogramm</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="fh-unternehmen">
+      <h2 class="foot-h" id="fh-unternehmen">Unternehmen</h2>
+      <ul class="foot-l">
+        <li><a href="ueber-uns.html">Über uns</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="hilfe.html">Hilfe für Betriebe</a></li>
+        <li><a href="mailto:termivox@gmail.com">Kontakt</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="fh-recht">
+      <h2 class="foot-h" id="fh-recht">Rechtliches</h2>
+      <ul class="foot-l">
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="agb.html">AGB</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap foot-b">
+    <span>© 2026 Termivox. Alle Rechte vorbehalten.</span>
+    <span>Made for Salons, Studios &amp; Handwerk.</span>
+  </div>
+</footer>
+</div>
+</body>
+</html>

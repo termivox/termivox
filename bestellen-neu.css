@@ -1,0 +1,100 @@
+/* Termivox Bestellseite (Testseite bestellen-neu.html). Grundstil, Schriften, Kopf und Fuß kommen aus index-neu.css. */
+
+/* Kopfbereich mit Bestellkarte */
+.bs-hero{position:relative}
+.bs-in{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:48px;padding-top:40px;padding-bottom:110px}
+.bs-txt{flex:1 1 400px;min-width:0;padding-top:12px}
+.bs-h1{font-weight:900;font-size:clamp(40px,6.2vw,84px);line-height:.98;margin-top:24px;color:#fff}
+.bs-check{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;color:var(--tx);font-size:17px;line-height:1.5}
+.bs-check li{position:relative;padding-left:34px}
+.bs-check li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:rgba(127,214,168,.16);border:1px solid rgba(127,214,168,.6)}
+.bs-check li::after{content:"";position:absolute;left:8px;top:7px;width:5px;height:10px;border:solid var(--mint);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.bs-try{display:inline-block;margin-top:30px;font-weight:600;font-size:16px;padding:10px 0}
+
+.bs-card{flex:1 1 460px;min-width:0;position:relative;padding:clamp(20px,3.6vw,38px);background:linear-gradient(160deg,rgba(20,32,62,.92),rgba(9,15,32,.92))}
+
+/* Fortschritt */
+.bs-prog{list-style:none;margin:0 0 26px;padding:0;display:flex;gap:8px;counter-reset:none}
+.bs-prog li{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:8px;padding:10px 10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--mut);font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.bs-num{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:var(--mut2);font-size:13px}
+.bs-prog li[aria-current=step]{border-color:var(--acc);color:#fff;background:rgba(77,163,255,.14)}
+.bs-prog li[aria-current=step] .bs-num{background:var(--acc);color:#06101F}
+.bs-prog li.fertig{color:#CFF5E1}
+.bs-prog li.fertig .bs-num{background:var(--mint);color:#06231A}
+
+/* Schritte */
+.bs-step{display:flex;flex-direction:column;gap:16px}
+.bs-step[hidden]{display:none}
+.bs-h2{font-size:clamp(24px,3vw,30px);font-weight:800;color:#fff;outline-offset:6px}
+.bs-step select{width:100%;min-height:54px;margin-top:6px;padding:0 14px;border-radius:14px;border:1px solid #3A4F80;background:#070C1A;color:#fff;font:17px var(--fb)}
+.bs-step select:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px rgba(77,163,255,.35)}
+.ta-f input[aria-invalid=true],.bs-step select[aria-invalid=true]{border-color:#FF8F8F}
+.bs-cb{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;color:var(--mut2);cursor:pointer;min-height:44px;padding:11px 0;margin:-5px 0}
+.bs-cb input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--acc);cursor:pointer}
+.bs-err{margin:0;color:#FFB4B4;font-size:15px;line-height:1.5}
+.bs-err:empty{display:none}
+.bs-step>.btn{align-self:flex-start}
+
+/* Köderfeld: für Menschen unsichtbar */
+.bs-hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+
+/* Tarife */
+.bs-tarife{display:flex;flex-direction:column;gap:12px}
+.bs-tarif{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;padding:16px 18px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--tx);font:15px var(--fb);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.bs-tarif:hover{border-color:rgba(77,163,255,.6);transform:translateY(-2px)}
+.bs-tarif[aria-pressed=true]{border-color:var(--acc);background:rgba(77,163,255,.16);box-shadow:0 0 0 2px var(--acc) inset}
+.bs-empf{align-self:flex-start}
+.bs-t-kopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.bs-t-name{font-size:20px;font-weight:800;color:#fff}
+.bs-t-preis{font-size:22px;font-weight:900;color:#fff}
+.bs-t-preis small{font:600 14px var(--fb);color:var(--mut);margin-left:2px}
+.bs-t-x{color:var(--mut2);line-height:1.5}
+.bs-box{margin:0;padding:16px 18px;border-radius:16px;background:rgba(127,214,168,.08);border:1px solid rgba(127,214,168,.4);color:#E6FFF2;font-size:15px;line-height:1.6}
+.bs-plan{list-style:none;display:flex;flex-direction:column;gap:4px}
+.bs-klein{margin:0;font-size:13px;line-height:1.55;color:#8D9EC0}
+.bs-btns{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:4px}
+
+/* Zusammenfassung */
+.bs-sum{margin:0;display:grid;grid-template-columns:1fr;gap:0;border-radius:16px;border:1px solid rgba(255,255,255,.1);overflow:hidden}
+.bs-sum>div{display:flex;flex-wrap:wrap;gap:2px 16px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.07)}
+.bs-sum>div:last-child{border-bottom:0}
+.bs-sum dt{flex:0 0 140px;color:var(--mut);font-size:14px}
+.bs-sum dd{flex:1 1 160px;min-width:0;margin:0;color:#fff;font-size:15px;overflow-wrap:anywhere}
+
+/* PayPal-Knopf: sichtbarer PayPal-Knopf mit PayPals eigener Beschriftung; bis er geladen ist, ein Ersatzknopf */
+.pp-knopf{flex:1 1 260px;min-width:0;max-width:420px}
+.pp-cap{display:none;margin:0 0 8px;font-size:14px;font-weight:600;color:#fff}
+.pp-label{width:100%;height:56px;min-height:56px;padding:0 18px;font-size:16px}
+.pp-label[aria-disabled=true]{opacity:.55;cursor:not-allowed;box-shadow:0 6px 0 var(--acc-d)}
+.pp-label[aria-disabled=true]:hover{transform:none}
+.pp-knopf.busy .pp-label{opacity:.7;cursor:progress}
+.pp-overlay{display:none;min-height:55px;transition:opacity .2s}
+.pp-knopf.pp-live .pp-overlay,.pp-knopf.pp-live .pp-cap{display:block}
+.pp-knopf.pp-live .pp-label{display:none}
+.pp-knopf.pp-gesperrt .pp-overlay{opacity:.55}
+.pp-knopf.busy .pp-overlay{opacity:.55;pointer-events:none}
+
+/* Danke */
+.bs-danke{align-items:flex-start;padding:10px 0}
+.bs-haken{position:relative;width:72px;height:72px;border-radius:50%;background:rgba(127,214,168,.16);border:2px solid var(--mint);animation:in .45s cubic-bezier(.2,.9,.3,1.3) both}
+.bs-haken::after{content:"";position:absolute;left:25px;top:13px;width:16px;height:32px;border:solid var(--mint);border-width:0 4px 4px 0;transform:rotate(45deg)}
+.bs-d-x{margin:0;color:var(--mut2);font-size:17px;line-height:1.6;overflow-wrap:anywhere}
+
+/* Ablauf und Dokumente */
+.bs-h2big{font-size:clamp(28px,4vw,48px);font-weight:900;color:#fff;line-height:1.05}
+.bs-ablauf{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:34px}
+.bs-a{padding:26px;min-width:0}
+.bs-a-n{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--acc);color:#06101F;font-size:20px;font-weight:900;box-shadow:0 6px 0 var(--acc-d)}
+.bs-a-t{font-size:22px;font-weight:800;color:#fff;margin-top:18px}
+.bs-a p{color:var(--mut);line-height:1.6;margin:8px 0 0}
+.bs-doku{margin-top:28px;padding:26px}
+.bs-doku-t{font-size:22px;font-weight:800;color:#fff}
+.bs-doku ul{margin:14px 0 0;padding:0 0 0 20px;color:var(--mut2);line-height:1.7}
+.bs-doku strong{color:#fff;font-weight:600}
+
+@media (max-width:560px){
+  .bs-in{gap:32px;padding-top:24px;padding-bottom:80px}
+  .bs-prog li{flex-direction:column;gap:4px;font-size:12px;padding:8px 4px;text-align:center}
+  .bs-btns .btn-s{flex:1 1 100%}
+  .pp-knopf{flex:1 1 100%;max-width:none}
+}
