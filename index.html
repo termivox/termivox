@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Termivox – KI-Terminassistent für Salon, Praxis, Handwerk</title>
+<title>Termivox – KI-Terminassistent für Salons, Praxen und Handwerk</title>
 <meta name="description" content="Termivox beantwortet Anfragen, bucht, verschiebt und storniert Termine rund um die Uhr – für Salons, Studios, Praxen und Handwerksbetriebe.">
-<meta name="theme-color" content="#080B16">
+<meta name="theme-color" content="#060913">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%2334E0B8'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="index-neu.css">
+<link rel="stylesheet" href="seiten.css">
 <noscript><style>.menu-btn{display:none!important}</style></noscript>
 <script src="script.js" defer></script>
+<script src="index-neu.js" defer></script>
 </head>
 <body data-page="start">
-<div class="tv">
+<div class="page">
 <a class="skip" href="#inhalt">Zum Inhalt</a>
+<div class="prog" aria-hidden="true"></div>
 
 <header class="navw">
   <div class="nav">
@@ -31,226 +32,344 @@
       </ul>
       <div class="nav-extra">
         <a class="btn btn-g btn-s" href="dashboard.html">Login</a>
-        <a class="btn btn-p btn-s" href="pilot.html">Kostenlos testen</a>
+        <a class="btn btn-p btn-s" href="bestellen.html">Kostenlos testen</a>
       </div>
     </nav>
     <div class="nav-act">
       <a class="btn btn-g btn-s" href="dashboard.html">Login</a>
-      <a class="btn btn-p btn-s" href="pilot.html">Kostenlos testen</a>
+      <a class="btn btn-p btn-s" href="bestellen.html">Kostenlos testen</a>
     </div>
   </div>
 </header>
 
 <main id="inhalt" tabindex="-1">
 
-<section class="hero" id="top" aria-labelledby="hero-titel">
-  <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="gridbg" aria-hidden="true"></div>
-  <div class="wrap">
-    <a class="pill glass" href="pilot.html"><span class="live" aria-hidden="true"></span><span><b>Pilotprogramm:</b> Jetzt 30 Tage kostenlos testen <span aria-hidden="true">&rarr;</span></span></a>
-    <h1 class="h1" id="hero-titel">Die Anfrage kommt.<br><span class="shine">Termivox</span> antwortet.</h1>
-    <p class="lead">Termivox führt Ihr Terminbuch, beantwortet Fragen, bucht, verschiebt und storniert. Rund um die Uhr, während Sie arbeiten.</p>
-    <div class="btn-row">
-      <a class="btn btn-p" href="pilot.html">Kostenlos testen</a>
-      <a class="btn btn-g btn-demo" href="demo.html">Demo ausprobieren</a>
-      <a class="btn btn-g" href="funktionen.html">Funktionen ansehen</a>
-      <a class="btn btn-g" href="#fuer-ihre-branche">Für Ihre Branche</a>
+<section id="top" class="hero">
+  <div class="hero-floor" aria-hidden="true"><div class="floor"></div></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <div class="wrap hero-in" id="hero-in">
+    <div class="hero-txt">
+      <div class="badge"><span class="dot-live" aria-hidden="true"></span>KI-Terminassistent für Salon, Praxis und Handwerk</div>
+      <h1 class="h h1">Die Anfrage kommt.<br><span class="shimmer">Termivox antwortet.</span></h1>
+      <p class="lead">Ihr Assistent beantwortet Fragen, bucht, verschiebt und storniert Termine. Rund um die Uhr, direkt in Ihrem Kalender.</p>
+      <div class="btn-row">
+        <a class="btn btn-p" href="bestellen.html">Jetzt bestellen, der erste Monat ist kostenlos</a>
+        <a class="btn btn-s" href="demo.html">Demo ausprobieren</a>
+      </div>
+      <div class="try-box">
+        <div class="try-t">Probieren Sie es gleich aus. Tippen Sie eine Frage an:</div>
+        <div class="chip-row" id="hero-chips"></div>
+        <div class="hint">Beispiel-Chat mit festen Antworten. Die echte Demo finden Sie unter „Demo ausprobieren“.</div>
+      </div>
     </div>
 
-    <div class="film" id="film">
-      <button class="film-start" id="film-start" type="button" aria-label="Video abspielen: So funktioniert Termivox, 2 Minuten">
-        <img src="erklaerfilm-poster.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
-        <span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg></span>
-        <span class="film-label">So funktioniert Termivox, 2 Minuten</span>
-      </button>
-      <noscript><style>.film-start{display:none}</style><p class="film-nojs"><a class="ilink" href="erklaerfilm.mp4">So funktioniert Termivox, 2 Minuten: Video ansehen (MP4, 5,5 MB)</a></p></noscript>
+    <div class="stage">
+      <div class="phone" id="phone">
+        <div class="ph-back" aria-hidden="true"></div>
+        <div class="ph-mid" aria-hidden="true"></div>
+        <div class="ph-body">
+          <div class="ph-screen">
+            <div class="ph-head">
+              <span class="av" aria-hidden="true"></span>
+              <div><div class="ph-name">Salon Beispiel</div><div class="ph-on">antwortet sofort</div></div>
+            </div>
+            <div class="ph-msgs" id="hero-msgs" aria-live="polite">
+              <div class="bub bub-b">Guten Tag! Wie kann ich Ihnen helfen?</div>
+            </div>
+            <div class="ph-input" aria-hidden="true">Nachricht schreiben</div>
+          </div>
+        </div>
+        <div class="fcard fcard-cal float">
+          <div class="fc-t">Kalender · Mittwoch</div>
+          <div class="fc-list">
+            <div class="slot-busy">13:00 · Färben</div>
+            <div class="slot-free" id="hero-slot">14:30 · frei</div>
+            <div class="slot-busy">16:00 · Maniküre</div>
+          </div>
+        </div>
+        <div class="fcard fcard-cnt float2">
+          <div style="font-size:12px;color:#9FB0D0">Beantwortet</div>
+          <div class="h" style="font-size:34px;font-weight:800;color:#fff" id="hero-count">0</div>
+          <div style="font-size:13px;color:#7FD6A8">in diesem Chat</div>
+        </div>
+      </div>
     </div>
+  </div>
+</section>
 
-    <div class="mockw">
-      <div class="mock glass glowb" role="img" aria-label="Vorschau: Links der Kalender eines Salons, rechts ein Chat, in dem ein Kunde einen Haarschnitt am Mittwoch um 14:30 Uhr bucht und der Termin im Kalender erscheint">
-        <div class="m-bar"><i></i><i></i><i></i><span>Termivox · Wochenansicht</span></div>
-        <div class="m-body">
-          <div class="m-cal">
-            <div class="m-cal-t">Diese Woche</div>
-            <div class="cal">
-              <div></div><div class="cal-h">MO</div><div class="cal-h">DI</div><div class="cal-h">MI</div><div class="cal-h">DO</div><div class="cal-h">FR</div>
-              <div class="cal-t"><span>9</span><span>11</span><span>13</span><span>15</span><span>17</span></div>
-              <div class="cal-c"><div class="blk b1" style="top:6%;height:20%">Haarschnitt</div><div class="blk b2" style="top:38%;height:26%">Färben</div><div class="blk b3" style="top:72%;height:18%">Schnitt</div></div>
-              <div class="cal-c"><div class="blk b2" style="top:16%;height:18%">Maniküre</div><div class="blk b1" style="top:52%;height:30%">Balayage</div></div>
-              <div class="cal-c"><div class="blk b3" style="top:8%;height:20%">Föhnen</div><div class="blk bnew" style="top:63%;height:22%">Haarschnitt &amp; Föhnen<br>14:30 · Sarah</div></div>
-              <div class="cal-c"><div class="blk b1" style="top:26%;height:22%">Schnitt</div><div class="blk b2" style="top:66%;height:20%">Pediküre</div></div>
-              <div class="cal-c"><div class="blk b2" style="top:10%;height:26%">Färben</div><div class="blk b3" style="top:48%;height:18%">Schnitt</div><div class="blk b1" style="top:76%;height:14%">Termin</div></div>
+<section class="marquee" aria-hidden="true">
+  <div class="mq h mq-row"><span>Buchen · Verschieben · Stornieren · Beantworten ·</span><span>Buchen · Verschieben · Stornieren · Beantworten ·</span></div>
+  <div class="mq mq2 h out mq-row"><span>24 Stunden · 7 Tage · Keine Anfrage bleibt liegen ·</span><span>24 Stunden · 7 Tage · Keine Anfrage bleibt liegen ·</span></div>
+</section>
+
+<section id="video" class="wrap sec" aria-labelledby="video-titel">
+  <div class="vid">
+    <h2 class="h h2big big" id="video-titel">So funktioniert Termivox in 50 Sekunden</h2>
+    <video class="vid-v" controls playsinline preload="metadata" poster="erklaervideo-neu-poster.jpg" width="1280" height="720" aria-labelledby="video-titel">
+      <source src="erklaervideo-neu-mit-ton.mp4" type="video/mp4">
+    </video>
+    <p class="vid-hint">Ihr Browser zeigt das Video nicht an? <a href="erklaervideo-neu-mit-ton.mp4">Videodatei direkt öffnen</a></p>
+  </div>
+</section>
+
+<!-- Ihr Assistent in 60 Sekunden: Formular, Chat und Webhook-Logik aus Commit c97f853 (index.html), nur das Aussehen ist neu. -->
+<section id="testen" class="wrap sec" aria-labelledby="testen-titel">
+  <div class="badge">Zum Ausprobieren</div>
+  <h2 class="h h2big big" id="testen-titel" style="margin-top:18px">Ihr Assistent in 60 Sekunden.</h2>
+  <p class="sub" style="max-width:640px">Tragen Sie Ihren Betrieb und zwei Leistungen ein. Dann schreiben Sie dem Assistenten so, als wären Sie Ihr eigener Kunde.</p>
+  <div class="glass ta-card">
+    <div class="ta-glow" aria-hidden="true"></div>
+    <div class="ta">
+      <form class="ta-form" id="ta-form" autocomplete="off" novalidate>
+        <h3 class="ta-step">1. Ihr Betrieb</h3>
+        <p class="ta-hint">Nur für diese Vorschau. Es wird nichts gespeichert und nichts gebucht.</p>
+        <fieldset class="ta-br"><legend>Branche</legend>
+          <div class="ta-brs" id="ta-brs">
+            <button type="button" class="chip" data-br="0" aria-pressed="true">Friseur</button>
+            <button type="button" class="chip" data-br="1" aria-pressed="false">Kosmetik</button>
+            <button type="button" class="chip" data-br="2" aria-pressed="false">Massage</button>
+            <button type="button" class="chip" data-br="3" aria-pressed="false">Handwerk</button>
+            <button type="button" class="chip" data-br="4" aria-pressed="false">Praxis</button>
+            <button type="button" class="chip" data-br="5" aria-pressed="false">Fitnessstudio</button>
+            <button type="button" class="chip" data-br="6" aria-pressed="false">Autowerkstatt</button>
+          </div>
+        </fieldset>
+        <label class="ta-f"><span>Name des Betriebs</span><input type="text" id="ta-betrieb" maxlength="60" placeholder="Salon Müller"></label>
+        <div class="ta-row">
+          <label class="ta-f"><span>Leistung 1</span><input type="text" id="ta-l1" maxlength="60" placeholder="Haarschnitt"></label>
+          <label class="ta-f ta-f-min"><span>Minuten</span><input type="number" id="ta-m1" min="5" max="480" step="5" placeholder="30" inputmode="numeric"></label>
+        </div>
+        <div class="ta-row">
+          <label class="ta-f"><span>Leistung 2</span><input type="text" id="ta-l2" maxlength="60" placeholder="Färben"></label>
+          <label class="ta-f ta-f-min"><span>Minuten</span><input type="number" id="ta-m2" min="5" max="480" step="5" placeholder="90" inputmode="numeric"></label>
+        </div>
+        <button class="btn btn-p pulse" type="submit">Assistent starten</button>
+      </form>
+      <div class="ta-chat" id="ta-chat" aria-disabled="true">
+        <div class="chat-head">
+          <div class="chat-av" id="ta-av" aria-hidden="true">T</div>
+          <div><div class="chat-name" id="ta-name">2. Ihr Chat</div><div class="chat-sub" id="ta-sub">Erst links den Betrieb eintragen</div></div>
+        </div>
+        <div class="msgs" id="ta-msgs" role="log" aria-live="polite" aria-label="Chatverlauf">
+          <div class="m m-b">Hallo! Sobald Sie links Ihren Betrieb eingetragen haben, können Sie hier einen Termin buchen, verschieben oder absagen.</div>
+        </div>
+        <div class="ta-bottom">
+          <div class="ta-chips">
+            <button class="chip ta-chip" type="button" data-t="Ich hätte gern morgen einen Termin.">Termin buchen</button>
+            <button class="chip ta-chip" type="button" data-t="Kann ich meinen Termin morgen um 10 Uhr verschieben?">Verschieben</button>
+            <button class="chip ta-chip" type="button" data-t="Wann haben Sie geöffnet?">Öffnungszeiten?</button>
+          </div>
+          <form class="ta-send" id="ta-send" autocomplete="off">
+            <label class="sr-only" for="ta-in">Ihre Nachricht</label>
+            <input type="text" id="ta-in" maxlength="300" placeholder="Nachricht schreiben …">
+            <button class="btn btn-p" type="submit">Senden</button>
+          </form>
+          <p class="ta-foot">Vorschau mit Beispiel-Kalender, höchstens 15 Nachrichten. Mit Ihren echten Daten: <a href="bestellen.html">Jetzt bestellen, der erste Monat ist kostenlos</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" style="padding-bottom:110px">
+  <div class="trust">
+    <div class="glass"><div class="h k-t">Erster Monat kostenlos</div><div class="k-x">Kündigen Sie vorher, entstehen keine Kosten.</div></div>
+    <div class="glass"><div class="h k-t">Ein Monat Frist</div><div class="k-x">Kündbar zum Monatsende.</div></div>
+    <div class="glass"><div class="h k-t">Ihr Kalender</div><div class="k-x">Haben Sie schon einen Google-Kalender, nutzen wir ihn. Haben Sie keinen, richten wir einen für Sie ein.</div></div>
+    <div class="glass"><div class="h k-t">Support per E-Mail</div><div class="k-x">Antwort innerhalb von 24 Stunden an Werktagen.</div></div>
+  </div>
+</section>
+
+<section id="funktionen" class="wrap sec">
+  <h2 class="h h2big big" style="max-width:900px">Ein Assistent, der für Sie arbeitet.</h2>
+  <div class="fgrid">
+    <div class="glass rev" style="grid-column:1 / -1;min-width:0;padding:30px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;overflow:hidden">
+      <div style="flex:1 1 260px;min-width:0"><div class="h" style="font-size:28px;font-weight:800;color:#fff">Pflegt Ihren Kalender</div><div style="color:#9FB0D0;line-height:1.6;margin-top:8px;font-size:16px">Buchen, verschieben, stornieren. Jeder Termin steht sofort beim passenden Mitarbeiter.</div></div>
+      <div aria-hidden="true" style="flex:1 1 300px;height:320px;display:flex;align-items:center;justify-content:center;perspective:1400px">
+        <div class="iso" style="position:relative;width:300px;height:300px;border-radius:22px;background:#0E1830;border:1px solid #2A3B63;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:60px 60px">
+          <div class="bar" style="left:5px;top:8px;height:100px;background:#4DA3FF;transform:translateZ(44px);box-shadow:-12px 12px 0 #1C5FA8;animation-delay:0s"></div>
+          <div class="bar" style="left:65px;top:70px;height:76px;background:#FF9F5A;transform:translateZ(28px);box-shadow:-12px 12px 0 #B55E22;animation-delay:-.6s"></div>
+          <div class="bar" style="left:125px;top:14px;height:140px;background:#7FD6A8;transform:translateZ(58px);box-shadow:-12px 12px 0 #34855C;animation-delay:-1.2s"></div>
+          <div class="bar" style="left:185px;top:120px;height:90px;background:#4DA3FF;transform:translateZ(36px);box-shadow:-12px 12px 0 #1C5FA8;animation-delay:-1.8s"></div>
+          <div class="bar" style="left:245px;top:30px;height:120px;background:#B79CFF;transform:translateZ(50px);box-shadow:-12px 12px 0 #6548B8;animation-delay:-2.4s"></div>
+          <div class="bar" style="left:65px;top:190px;height:90px;background:#FFD27A;transform:translateZ(40px);box-shadow:-12px 12px 0 #A87A1E;animation-delay:-3s"></div>
+        </div>
+      </div>
+    </div>
+    <div class="glass rev fcard2">
+      <div class="fvis" aria-hidden="true">
+        <div class="bub-k" style="padding:9px 13px;font-size:14px;border-radius:14px 14px 4px 14px">Was kostet Färben?</div>
+        <div class="bub-typing" style="padding:12px 14px;border-radius:14px 14px 14px 4px"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+      </div>
+      <div class="h ft">Antwortet sofort</div><div class="fx">Leistungen, Preise und Öffnungszeiten beantwortet Termivox selbst, auch nachts und am Wochenende.</div>
+    </div>
+    <div class="glass rev fcard2">
+      <div class="fvis" aria-hidden="true" style="flex-direction:row;align-items:center;flex-wrap:wrap">
+        <span class="cyc">14:30</span><span class="cyc cyc2">15:15</span><span class="cyc cyc3">16:45</span>
+      </div>
+      <div class="h ft">Schlägt Alternativen vor</div><div class="fx">Ist der Wunschtermin belegt, nennt Termivox passende freie Zeiten.</div>
+    </div>
+    <div class="glass rev fcard2">
+      <div class="fvis" aria-hidden="true">
+        <div class="bub-b" style="padding:9px 13px;font-size:14px;border-radius:14px 14px 14px 4px">Das weiß ich leider nicht sicher.</div>
+        <div style="align-self:flex-start;background:#4DA3FF;color:#06101F;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600">Mit dem Betrieb sprechen</div>
+      </div>
+      <div class="h ft">Rät nicht</div><div class="fx">Weiß Termivox etwas nicht, sagt es das offen und nimmt eine Rückrufbitte für Sie auf.</div>
+    </div>
+  </div>
+  <a class="btn btn-p" href="funktionen.html" style="margin-top:34px">Alle Funktionen ansehen</a>
+</section>
+
+<section id="vergleich" class="wrap sec" aria-labelledby="vergleich-titel">
+  <div class="badge">Der Unterschied</div>
+  <h2 class="h h2big big" id="vergleich-titel" style="margin-top:18px">Ohne und mit Termivox</h2>
+  <div class="vs">
+  <div class="vs-a glass">
+    <h3>Ohne Termivox</h3>
+    <ul class="vs-l">
+      <li>Das Telefon klingelt, während Sie arbeiten</li>
+      <li>Anfragen am Abend bleiben bis zum nächsten Tag liegen</li>
+      <li>Termine stehen auf Zetteln, im Kopf und in Nachrichten</li>
+      <li>Kunden vergessen ihren Termin</li>
+      <li>Absagen hinterlassen leere Lücken</li>
+    </ul>
+  </div>
+  <div class="vs-b glass">
+    <h3>Mit Termivox</h3>
+    <ul class="vs-l">
+      <li><span class="pruefen">[PRÜFEN]</span> Termivox nimmt Anfragen an, auch nachts</li>
+      <li><span class="pruefen">[PRÜFEN]</span> Antwort in Sekunden statt am nächsten Tag</li>
+      <li><span class="pruefen">[PRÜFEN]</span> Alle Termine in einem Kalender</li>
+      <li><span class="pruefen">[PRÜFEN]</span> Erinnerung vor dem Termin (in Vorbereitung)</li>
+      <li><span class="pruefen">[PRÜFEN]</span> Freie Plätze gehen an die Warteliste</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section class="wrap sec" aria-labelledby="tag-titel">
+  <h2 class="h h2big big" id="tag-titel">Ein Tag mit Termivox.</h2>
+  <p class="sub" style="margin-bottom:30px">Drehen Sie an der Uhr und sehen Sie, was gerade passiert.</p>
+  <div class="day" id="day">
+    <div class="sun" id="sun" aria-hidden="true" style="left:12%;top:12%;background:#DDE7FF;box-shadow:0 0 80px 20px rgba(221,231,255,.35)"></div>
+    <div class="day-in">
+      <div style="flex:1 1 280px;min-width:0">
+        <div class="h day-zeit" id="day-zeit">22:47</div>
+      </div>
+      <div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:14px" aria-live="polite">
+        <div class="day-card"><div class="day-who">Sie</div><div class="day-txt" id="day-sie">Sie haben Feierabend.</div></div>
+        <div class="day-card tvx"><div class="day-who">Termivox</div><div class="day-txt" id="day-tvx">Eine Kundin bucht. Der Termin steht im Kalender.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="day-ctrl" id="day-btns">
+    <button type="button" class="btn btn-s" id="day-play" style="min-height:44px;padding:0 18px;font-size:15px">Tag abspielen</button>
+  </div>
+  <label for="tg" class="sr-only">Uhrzeit wählen</label>
+  <input id="tg" type="range" min="0" max="4" step="1" value="0">
+</section>
+
+<section class="wrap sec" aria-labelledby="dash-titel">
+  <h2 class="h h2big big" id="dash-titel">Sie behalten den Überblick.</h2>
+  <p class="sub" style="margin-bottom:44px">In Ihrem Dashboard sehen Sie Termine, Rückrufbitten und was Ihr Assistent im Monat erledigt hat. Probieren Sie die Knöpfe aus.</p>
+  <div style="perspective:1800px">
+    <div class="dash rev">
+      <div class="dash-bar">
+        <i aria-hidden="true" style="background:#FF8F8F"></i><i aria-hidden="true" style="background:#FFD27A"></i><i aria-hidden="true" style="background:#7FD6A8"></i>
+        <span style="margin-left:10px;font-size:13px;color:#9FB0D0">Dashboard · Salon Beispiel</span>
+        <span class="dash-note">Beispielansicht mit erfundenen Daten</span>
+      </div>
+      <div class="dash-in">
+        <div class="kpis">
+          <div class="kpi"><div class="kpi-l">Termine heute</div><div class="h kpi-v">6</div></div>
+          <div class="kpi"><div class="kpi-l">Diese Woche</div><div class="h kpi-v">23</div></div>
+          <div class="kpi kpi-rr" id="rr-kpi"><div class="kpi-l">Rückrufe offen</div><div class="h kpi-v" id="rr-offen">2</div></div>
+          <div class="kpi"><div class="kpi-l">Vom Assistenten gebucht</div><div class="h kpi-v" style="color:#4DA3FF">41</div></div>
+        </div>
+        <div class="dgrid">
+          <div class="panel">
+            <div class="h panel-t">Heute</div>
+            <div class="rows">
+              <div class="row"><strong>09:00</strong><span>Anna B. · Haarschnitt</span><span class="who">Sarah</span></div>
+              <div class="row"><strong>11:30</strong><span>Jonas K. · Färben</span><span class="who">Sarah</span></div>
+              <div class="row"><strong>14:30</strong><span>Mia L. · Haarschnitt</span><span class="who">Sarah</span></div>
             </div>
           </div>
-          <div class="m-chat">
-            <div class="chat-head">
-              <div class="chat-av">T</div>
-              <div><div class="chat-name">Salon Beispiel</div><div class="chat-sub chat-sub-on">Termivox ist online</div></div>
-            </div>
-            <div class="msgs">
-              <div class="m m-u d1">Habt ihr am Mittwoch noch was frei für Haarschnitt und Föhnen?</div>
-              <div class="typing"><i></i><i></i><i></i></div>
-              <div class="m m-b d2">Gern! Mittwoch hat Sarah um 14:30 Uhr einen Termin frei. Passt das?</div>
-              <div class="m m-u d3">Ja, perfekt!</div>
-              <div class="m m-ok d4">Gebucht: Haarschnitt &amp; Föhnen, Mittwoch 14:30 Uhr bei Sarah.</div>
+          <div class="panel">
+            <div class="h panel-t">Rückrufbitten</div>
+            <div class="rows" id="rr-list"></div>
+            <div class="h panel-t" style="margin-top:22px">Dieser Monat</div>
+            <div class="chart" aria-hidden="true">
+              <div><i style="height:92%;background:#4DA3FF"></i><span>Gebucht</span></div>
+              <div><i style="height:30%;background:#B79CFF"></i><span>Verschoben</span></div>
+              <div><i style="height:14%;background:#FF9F5A"></i><span>Storniert</span></div>
+              <div><i style="height:60%;background:#7FD6A8"></i><span>Fragen</span></div>
             </div>
           </div>
         </div>
       </div>
     </div>
-
-    <ul class="stats" role="list">
-      <li class="stat glass"><b>24/7</b> <span>Erreichbar</span></li>
-      <li class="stat glass"><b>&lt; 2 Min</b> <span>Pro Buchung</span></li>
-      <li class="stat glass"><b>Keine</b> <span>Anfrage bleibt unbeantwortet</span></li>
-    </ul>
   </div>
 </section>
 
-<div class="marq" aria-hidden="true">
-  <div class="marq-t">
-    <span>Friseursalon</span><span>Kosmetikstudio</span><span>Nagelstudio</span><span>Physiotherapie</span><span>Handwerk</span><span>Praxis</span><span>Sonstige Betriebe</span><span class="dup">Friseursalon</span><span class="dup">Kosmetikstudio</span><span class="dup">Nagelstudio</span><span class="dup">Physiotherapie</span><span class="dup">Handwerk</span><span class="dup">Praxis</span><span class="dup">Sonstige Betriebe</span>
-  </div>
+<section id="ablauf" class="wrap sec" aria-labelledby="ablauf-titel">
+  <div class="badge">Ablauf</div>
+  <h2 class="h h2big big" id="ablauf-titel" style="margin-top:18px">Fünf Schritte, kein Aufwand für Sie</h2>
+  <ol class="steps">
+  <li class="step"><div class="num" aria-hidden="true">1</div><h3>Anmelden</h3><p><span class="pruefen">[PRÜFEN]</span> Sie füllen das Anmeldeformular aus.</p></li>
+  <li class="step"><div class="num" aria-hidden="true">2</div><h3>Kalender</h3><p><span class="pruefen">[PRÜFEN]</span> Ihr Kalender wird automatisch erstellt.</p></li>
+  <li class="step"><div class="num" aria-hidden="true">3</div><h3>Lernen</h3><p>Die KI lernt Ihren Betrieb kennen.</p></li>
+  <li class="step"><div class="num" aria-hidden="true">4</div><h3>Live</h3><p>Ihr Chat wird live geschaltet.</p></li>
+  <li class="step"><div class="num" aria-hidden="true">5</div><h3>Läuft</h3><p><span class="pruefen">[PRÜFEN]</span> Anfragen laufen automatisch.</p></li>
+</ol>
+</section>
+
+<section id="vorteile" class="wrap sec" aria-labelledby="vorteile-titel">
+  <div class="badge">Vorteile</div>
+  <h2 class="h h2big big" id="vorteile-titel" style="margin-top:18px">Was Termivox für Ihren Betrieb ändert</h2>
+  <div class="ben">
+  <div class="bi"><span class="n" aria-hidden="true">01</span><h3><span class="pruefen">[PRÜFEN]</span> Keine verpasste Anfrage mehr</h3><p><span class="pruefen">[PRÜFEN]</span> Während Sie schneiden, behandeln oder arbeiten, nimmt Termivox die Anfrage an und bucht.</p></div>
+  <div class="bi"><span class="n" aria-hidden="true">02</span><h3>Termine landen sofort im Kalender</h3><p><span class="pruefen">[PRÜFEN]</span> Jede Buchung steht gleich in Ihrem Kalender, ohne dass Sie etwas eintragen müssen.</p></div>
+  <div class="bi"><span class="n" aria-hidden="true">03</span><h3>Zeitersparnis im Alltag</h3><p><span class="pruefen">[PRÜFEN]</span> Kein Hin und Her mehr per Telefon und Nachricht. Die Zeit gehört wieder Ihren Kunden.</p></div>
+  <div class="bi"><span class="n" aria-hidden="true">04</span><h3><span class="pruefen">[PRÜFEN]</span> Faire Auslastung im Team</h3><p><span class="pruefen">[PRÜFEN]</span> Termine verteilen sich automatisch, damit niemand überlastet ist und niemand leer ausgeht.</p></div>
 </div>
+</section>
 
-<section class="sec sec-pb" id="fuer-ihre-branche" aria-labelledby="fuer-ihre-branche-titel">
-  <div class="wrap">
-    <div class="head rv"><span class="eyebrow">Branchen</span>
-      <h2 class="h2" id="fuer-ihre-branche-titel">Für Ihre <span class="grad">Branche</span></h2>
-      <p class="lead">Wählen Sie Ihre Branche und sehen Sie ein Beispielgespräch.</p></div>
-    <div class="bk">
-      <a class="bkarte glass rv" href="branchen/friseur.html"><div><h3>Friseur</h3><p>Wenn beide Hände im Haar stecken, nimmt der Assistent Terminwünsche im Chat entgegen.</p></div><span class="bkarte-pfeil" aria-hidden="true">&rarr;</span></a>
-      <a class="bkarte glass rv" href="branchen/kosmetik-nagelstudio.html"><div><h3>Kosmetik und Nagelstudio</h3><p>Anfragen kommen abends und am Wochenende. Der Assistent antwortet sofort und bucht einen freien Termin.</p></div><span class="bkarte-pfeil" aria-hidden="true">&rarr;</span></a>
-      <a class="bkarte glass rv" href="branchen/massage-physiotherapie.html"><div><h3>Massage und Physiotherapie</h3><p>Zwischen den Behandlungen bleibt keine Zeit fürs Telefon. Der Assistent verschiebt und storniert im Chat.</p></div><span class="bkarte-pfeil" aria-hidden="true">&rarr;</span></a>
-      <a class="bkarte glass rv" href="branchen/handwerk.html"><div><h3>Handwerk</h3><p>Auf der Baustelle ist niemand am Telefon. Der Assistent nimmt Anfragen an und vereinbart Besichtigungen.</p></div><span class="bkarte-pfeil" aria-hidden="true">&rarr;</span></a>
-      <a class="bkarte glass rv" href="branchen/praxis.html"><div><h3>Praxis</h3><p>Heilpraktiker, Tierarzt und andere Praxen: Der Assistent bucht Termine und beantwortet Routinefragen.</p></div><span class="bkarte-pfeil" aria-hidden="true">&rarr;</span></a>
-      <a class="bkarte glass rv" href="branchen/fitnessstudio.html"><div><h3>Fitnessstudio</h3><p>Probetraining auch nachts buchen, Personal Training beim Wunsch-Trainer: Der Assistent nimmt Einzeltermine im Chat an.</p></div><span class="bkarte-pfeil" aria-hidden="true">&rarr;</span></a>
-      <a class="bkarte glass rv" href="branchen/kfz-werkstatt.html"><div><h3>Autowerkstatt</h3><p>Inspektion, Ölwechsel, Reifenwechsel und TÜV-Vorbereitung rund um die Uhr buchen, ohne Doppelbuchungen.</p></div><span class="bkarte-pfeil" aria-hidden="true">&rarr;</span></a>
-    </div>
-    <div class="more"><a class="btn btn-g" href="branchen/index.html">Alle Branchen im Überblick <span aria-hidden="true">&rarr;</span></a></div>
+<section id="branchen" class="wrap sec">
+  <h2 class="h h2big big">Für Ihre Branche gemacht.</h2>
+  <p class="sub" style="max-width:620px;margin:18px 0 44px">Termivox kennt Ihre Leistungen, Preise und Zeiten.</p>
+  <div class="bgrid">
+    <a href="branchen/friseur.html" class="glass up bcard"><span class="ic" aria-hidden="true" style="background:#4DA3FF;box-shadow:0 7px 0 #1C5FA8"></span><span class="h bn">Friseur</span><span class="bq">„Haben Sie Samstag noch Zeit zum Färben?“</span></a>
+    <a href="branchen/kosmetik-nagelstudio.html" class="glass up bcard"><span class="ic" aria-hidden="true" style="background:#FF9F5A;box-shadow:0 7px 0 #B55E22"></span><span class="h bn">Kosmetik und Nagelstudio</span><span class="bq">„Was kostet eine Maniküre?“</span></a>
+    <a href="branchen/massage-physiotherapie.html" class="glass up bcard"><span class="ic" aria-hidden="true" style="background:#7FD6A8;box-shadow:0 7px 0 #34855C"></span><span class="h bn">Massage und Physiotherapie</span><span class="bq">„Ich muss meinen Termin verschieben.“</span></a>
+    <a href="branchen/handwerk.html" class="glass up bcard"><span class="ic" aria-hidden="true" style="background:#FFD27A;box-shadow:0 7px 0 #A87A1E"></span><span class="h bn">Handwerk</span><span class="bq">„Wann können Sie zur Wartung kommen?“</span></a>
+    <a href="branchen/praxis.html" class="glass up bcard"><span class="ic" aria-hidden="true" style="background:#B79CFF;box-shadow:0 7px 0 #6548B8"></span><span class="h bn">Praxis</span><span class="bq">„Bis wann haben Sie heute geöffnet?“</span></a>
+    <a href="branchen/fitnessstudio.html" class="glass up bcard"><span class="ic" aria-hidden="true" style="background:#FF8FB1;box-shadow:0 7px 0 #B0456A"></span><span class="h bn">Fitnessstudio</span><span class="bq">„Ist morgen früh ein Probetraining frei?“</span></a>
+    <a href="branchen/kfz-werkstatt.html" class="glass up bcard"><span class="ic" aria-hidden="true" style="background:#8CE0F0;box-shadow:0 7px 0 #2F8798"></span><span class="h bn">Autowerkstatt</span><span class="bq">„Ich brauche einen Termin zum Reifenwechsel.“</span></a>
+    <a href="branchen/index.html" class="glass up bcard"><span class="ic" aria-hidden="true" style="background:#EAF0FF;box-shadow:0 7px 0 #8091B3"></span><span class="h bn">Alle Branchen</span><span class="bq">„Passt Termivox auch zu meinem Betrieb?“</span></a>
   </div>
 </section>
 
-<section class="sec sec-pb" id="mehr" aria-labelledby="mehr-titel">
-  <div class="wrap">
-    <div class="head rv"><span class="eyebrow">Das Wichtigste</span>
-      <h2 class="h2" id="mehr-titel">Ein Assistent, der <span class="grad">für Sie arbeitet</span></h2></div>
-    <div class="bento">
-      <div class="bc s2 rv">
-        <div class="vis" aria-hidden="true"><div class="bub bub-u">Habt ihr morgen noch was frei?</div><div class="bub bub-b">Ja, um 10:00 und 16:30 Uhr.</div></div>
-        <div><h3>Antwortet sofort</h3><p>Auch nachts und am Wochenende.</p></div>
-      </div>
-      <div class="bc s2 rv">
-        <div class="chips" aria-hidden="true"><span class="chip chip-g">Gebucht</span><span class="chip chip-v">Verschoben</span><span class="chip chip-r">Storniert</span></div>
-        <div><h3>Pflegt Ihren Kalender</h3><p>Buchen, verschieben und stornieren läuft im Chat.</p></div>
-      </div>
-      <div class="bc s2 rv">
-        <div class="notif" aria-hidden="true"><div class="notif-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7ZM10 20a2 2 0 0 0 4 0"/></svg></div><div><b>Morgen, 14:30 Uhr</b><span>Haarschnitt &amp; Föhnen</span></div></div>
-        <div><h3>Erinnerung vor dem Termin (in Vorbereitung)</h3><p>Kunden sollen vor dem Termin erinnert werden.</p></div>
-      </div>
-    </div>
-    <div class="more"><a class="btn btn-g" href="funktionen.html">Alle Funktionen ansehen <span aria-hidden="true">&rarr;</span></a></div>
+<section class="wrap sec" aria-labelledby="preis-titel">
+  <h2 class="h h2big big" id="preis-titel">Ein Tarif für jede Betriebsgröße.</h2>
+  <div class="pgrid">
+    <div class="glass up pcard"><div class="p-for">Für kleine Betriebe</div><div class="h p-name">Starter</div><div class="h p-price">49 €<span> / Monat</span></div><ul><li>Ein Kalender, ein Mitarbeiter</li><li>KI-Chat rund um die Uhr</li><li>E-Mail-Support, Antwort in 24 Stunden an Werktagen</li></ul></div>
+    <div class="up shine pcard pcard-hot"><span class="hot-badge">Empfohlen</span><div class="h p-name" style="margin-top:10px">Professional</div><div class="h p-price">89 €<span> / Monat</span></div><ul><li>Mehrere Mitarbeiter mit eigenen Kalendern</li><li>Alternativvorschläge bei belegten Terminen</li><li>Stammkunden-Gedächtnis</li><li>E-Mail-Support, Antwort in 12 Stunden an Werktagen</li></ul></div>
+    <div class="glass up pcard"><div class="p-for">Für größere Unternehmen</div><div class="h p-name">Business</div><div class="h p-price">149 €<span> / Monat</span></div><ul><li>Automatische Warteliste</li><li>Stammkunden-Gedächtnis</li><li>Persönliches Onboarding und Telefon-Support</li></ul></div>
   </div>
+  <p class="p-note">Der erste Monat ist kostenlos. Ab dem zweiten Monat kommt einmalig die Einrichtung für 99 € dazu. Zahlung per PayPal. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Das Angebot richtet sich an Unternehmer.</p>
+  <a class="btn btn-s" href="preise.html" style="margin-top:22px">Preise im Detail</a>
 </section>
 
-<section class="sec" id="tag" aria-labelledby="tag-titel">
-  <div class="wrap">
-    <div class="head rv"><span class="eyebrow">Ein Beispieltag</span>
-      <h2 class="h2" id="tag-titel">Ein Tag mit <span class="grad">Termivox</span></h2></div>
-    <ol class="tl">
-      <li class="ti rv"><span class="tt">22:47</span><div><h3>Eine Anfrage kommt, niemand ist wach</h3><p>Termivox antwortet, schlägt Zeiten vor und bucht den Termin für Freitag.</p></div></li>
-      <li class="ti rv"><span class="tt">08:00</span><div><h3>Der Salon öffnet, der Kalender ist schon gefüllt</h3><p>Sie sehen auf einen Blick, wer heute kommt und bei wem.</p></div></li>
-      <li class="ti rv"><span class="tt">11:15</span><div><h3>Ein Kunde verschiebt seinen Termin</h3><p>Das geht im Chat. Der freie Platz geht an die Warteliste, ohne dass Sie telefonieren.</p></div></li>
-      <li class="ti rv"><span class="tt">13:00</span><div><h3>Mittagspause ohne Telefon</h3><p>Während Sie essen, werden Fragen zu Preisen und Öffnungszeiten beantwortet.</p></div></li>
-      <li class="ti rv"><span class="tt">17:00</span><div><h3>Termine landen sofort im Kalender</h3><p>Jede Buchung steht gleich in Ihrem Kalender, auch die, die abends eingehen.</p></div></li>
-    </ol>
-  </div>
-</section>
-
-<section class="sec sec-tight" id="vergleich" aria-labelledby="vergleich-titel">
-  <div class="wrap">
-    <div class="head rv"><span class="eyebrow">Der Unterschied</span>
-      <h2 class="h2" id="vergleich-titel">Ohne und mit <span class="grad">Termivox</span></h2></div>
-    <div class="vs rv">
-      <div class="vs-a glass">
-        <h3>Ohne Termivox</h3>
-        <ul class="vs-l">
-          <li>Das Telefon klingelt, während Sie arbeiten</li>
-          <li>Anfragen am Abend bleiben bis zum nächsten Tag liegen</li>
-          <li>Termine stehen auf Zetteln, im Kopf und in Nachrichten</li>
-          <li>Kunden vergessen ihren Termin</li>
-          <li>Absagen hinterlassen leere Lücken</li>
-        </ul>
-      </div>
-      <div class="vs-b glass glowb">
-        <h3>Mit Termivox</h3>
-        <ul class="vs-l">
-          <li>Termivox nimmt Anfragen an, auch nachts</li>
-          <li>Antwort in Sekunden statt am nächsten Tag</li>
-          <li>Alle Termine in einem Kalender</li>
-          <li>Erinnerung vor dem Termin (in Vorbereitung)</li>
-          <li>Freie Plätze gehen an die Warteliste</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="ablauf" aria-labelledby="ablauf-titel">
-  <div class="wrap">
-    <div class="head rv"><span class="eyebrow">Ablauf</span>
-      <h2 class="h2" id="ablauf-titel">Fünf Schritte, <span class="grad">kein Aufwand</span> für Sie</h2></div>
-    <ol class="steps rv">
-      <li class="step"><div class="num" aria-hidden="true">1</div><h3>Anmelden</h3><p>Sie füllen das Anmeldeformular aus.</p></li>
-      <li class="step"><div class="num" aria-hidden="true">2</div><h3>Kalender</h3><p>Ihr Kalender wird automatisch erstellt.</p></li>
-      <li class="step"><div class="num" aria-hidden="true">3</div><h3>Lernen</h3><p>Die KI lernt Ihren Betrieb kennen.</p></li>
-      <li class="step"><div class="num" aria-hidden="true">4</div><h3>Live</h3><p>Ihr Chat wird live geschaltet.</p></li>
-      <li class="step"><div class="num" aria-hidden="true">5</div><h3>Läuft</h3><p>Anfragen laufen automatisch.</p></li>
-    </ol>
-  </div>
-</section>
-<section class="sec" id="vorteile" aria-labelledby="vorteile-titel">
-  <div class="wrap">
-    <div class="head rv"><span class="eyebrow">Vorteile</span>
-      <h2 class="h2" id="vorteile-titel">Was Termivox für Ihren Betrieb <span class="grad">ändert</span></h2></div>
-    <div class="ben">
-      <div class="bi rv"><span class="n" aria-hidden="true">01</span><h3>Keine verpasste Anfrage mehr</h3><p>Während Sie schneiden, behandeln oder arbeiten, nimmt Termivox die Anfrage an und bucht.</p></div>
-      <div class="bi rv"><span class="n" aria-hidden="true">02</span><h3>Termine landen sofort im Kalender</h3><p>Jede Buchung steht gleich in Ihrem Kalender, ohne dass Sie etwas eintragen müssen.</p></div>
-      <div class="bi rv"><span class="n" aria-hidden="true">03</span><h3>Zeitersparnis im Alltag</h3><p>Kein Hin und Her mehr per Telefon und Nachricht. Die Zeit gehört wieder Ihren Kunden.</p></div>
-      <div class="bi rv"><span class="n" aria-hidden="true">04</span><h3>Faire Auslastung im Team</h3><p>Termine verteilen sich automatisch, damit niemand überlastet ist und niemand leer ausgeht.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="rechner" aria-labelledby="rechner-titel">
-  <div class="wrap">
-    <div class="head rv"><span class="eyebrow">Rechenbeispiel</span>
-      <h2 class="h2" id="rechner-titel">Was Termivox für Ihren Betrieb <span class="grad">bedeuten könnte</span></h2></div>
-    <div class="roi rv">
-      <div class="roi-l glass">
-        <div class="fld"><div class="fld-t"><label for="r1">Termine pro Monat</label><output id="r1-v" for="r1" aria-live="off">160</output></div><input id="r1" type="range" min="20" max="600" step="10" value="160" aria-valuetext="160"></div>
-        <div class="fld"><div class="fld-t"><label for="r2">Durchschnittspreis pro Termin</label><output id="r2-v" for="r2" aria-live="off">45 €</output></div><input id="r2" type="range" min="10" max="200" step="5" value="45" aria-valuetext="45 €"></div>
-        <div class="fld"><div class="fld-t"><label for="r3">No-Show-Rate</label><output id="r3-v" for="r3" aria-live="off">10 %</output></div><input id="r3" type="range" min="0" max="30" step="1" value="10" aria-valuetext="10 %"></div>
-        <div class="fld"><div class="fld-t"><label for="r4">Automatisierungsgrad</label><output id="r4-v" for="r4" aria-live="off">80 %</output></div><input id="r4" type="range" min="0" max="100" step="5" value="80" aria-valuetext="80 %"></div>
-      </div>
-      <div class="roi-r">
-        <div class="res"><span id="res-umsatz-l">Aktueller Monatsumsatz</span><output id="res-umsatz" for="r1 r2" aria-labelledby="res-umsatz-l">7.200 €</output></div>
-        <div class="res res-big"><span id="res-gerettet-l">Rechnerischer Umsatzeffekt (Schätzung)</span><output id="res-gerettet" for="r1 r2 r3 r4" aria-labelledby="res-gerettet-l">576 €</output></div>
-        <div class="res"><span id="res-zeit-l">Gesparte Zeit pro Woche</span><output id="res-zeit" for="r1 r4" aria-labelledby="res-zeit-l">2,5 Std.</output></div>
-        <p class="roi-hint">Beispielrechnung mit Ihren eigenen Zahlen. Annahme: 5 Minuten Verwaltungsaufwand je Termin. Das Ergebnis ist eine Schätzung, kein Versprechen.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="wrap" id="kontakt" aria-labelledby="cta-titel">
-  <div class="cta glowb rv">
-    <i aria-hidden="true"></i><i aria-hidden="true"></i>
-    <h2 class="h2" id="cta-titel">Bereit, keine Anfrage mehr zu <span class="shine">verpassen</span>?</h2>
-    <p class="lead">Richten Sie Termivox ein, und Ihre Kunden können ab sofort rund um die Uhr buchen.</p>
-    <div class="btn-row">
-      <a class="btn btn-p" href="pilot.html">Kostenlos testen</a>
-      <a class="btn btn-g" href="preise.html">Preise ansehen</a>
+<section class="wrap" id="kontakt" style="padding-bottom:110px" aria-labelledby="cta-titel">
+  <div class="cta">
+    <div class="glow cta-glow" aria-hidden="true"></div>
+    <h2 class="h big" id="cta-titel" style="position:relative;font-size:clamp(34px,6vw,88px);font-weight:900;color:#fff;line-height:1;max-width:980px;margin:0 auto">Bereit, keine Anfrage mehr zu verpassen?</h2>
+    <p style="position:relative;color:#D7E6FF;font-size:19px;margin:22px 0 0">Der erste Monat ist kostenlos.</p>
+    <div style="position:relative;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:36px">
+      <a class="btn btn-p" href="bestellen.html">Erster Monat kostenlos</a>
+      <a class="btn btn-s" href="preise.html">Preise ansehen</a>
     </div>
     <p class="cta-mail">Fragen? <a class="ilink" href="mailto:termivox@gmail.com">termivox@gmail.com</a></p>
   </div>
@@ -270,7 +389,7 @@
           <li><a href="funktionen.html">Funktionen</a></li>
           <li><a href="branchen/index.html">Branchen</a></li>
           <li><a href="preise.html">Preise</a></li>
-          <li><a href="pilot.html">Pilotprogramm</a></li>
+          <li><a href="bestellen.html">Pilotprogramm</a></li>
         </ul>
       </nav>
       <nav aria-labelledby="fh-unternehmen">
@@ -298,7 +417,6 @@
     <svg class="giant" viewBox="0 0 1000 190" aria-hidden="true" focusable="false"><defs><linearGradient id="giant-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".85" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><text x="500" y="182" text-anchor="middle" textLength="990" lengthAdjust="spacingAndGlyphs" fill="url(#giant-g)">Termivox</text></svg>
   </div>
 </footer>
-
 </div>
 </body>
 </html>
