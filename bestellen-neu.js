@@ -1,4 +1,4 @@
-/* Termivox Bestellseite (Testseite bestellen-neu.html). Nicht live.
+/* Termivox Bestellseite.
    Ablauf: Angaben -> Tarif -> Bestellung (PayPal-Abo) -> Danke.
    Zustand nur im Arbeitsspeicher, nichts in localStorage. Eingaben nur per textContent/value in die Seite. */
 (function () {
