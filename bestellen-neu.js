@@ -5,13 +5,13 @@
   'use strict';
 
   /* ===== Konstanten =====
-     ACHTUNG: SANDBOX-Werte (PayPal-Testumgebung, Pläne "(TEST)").
-     Vor dem Livegang durch die Live-Werte ersetzen. Die Client-ID ist öffentlich, hier steht kein Geheimnis. */
-  var PAYPAL_CLIENT_ID = 'AUbP900AfzVnDftrIFyIByiTR9ViEit8QDnzgQwBfVMZMBojvOku7uiJe2gsoYMbRPCb9Ai3teB4G_zE';
+     ACHTUNG: LIVE-Werte (echtes PayPal, echte Abos).
+     Die Client-ID ist öffentlich, hier steht kein Geheimnis. */
+  var PAYPAL_CLIENT_ID = 'BAAVn7kHOhWjPfeCYvzNlZfhO4uODYGW2LCfMeZkZgO1-mq-yfIwvyb3SzGzglSBCoi03Mi-0hY0haorwA';
   var PLAN_IDS = {
-    starter: 'P-45E624622N978653YNMCHUBI',
-    professional: 'P-87V493323L583161TNMCHTEY',
-    business: 'P-1YA597639B412832KNMCHUNQ'
+    starter: 'P-1PJ42645DE559412KNLH5CBQ',
+    professional: 'P-92D53723E6157090BNLH5DFI',
+    business: 'P-8C243839HV1446417NLH5D2Y'
   };
   var URL_BESTELLUNG = 'https://n8n.termivox.com/webhook/bestellung';
   var URL_PAYPAL = 'https://n8n.termivox.com/webhook/bestellung-paypal';
