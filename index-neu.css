@@ -332,5 +332,6 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc);background:tran
 .vid{max-width:900px;margin:0 auto}
 .vid .h2big{font-size:clamp(30px,4.2vw,52px);line-height:1.08;margin-bottom:32px;overflow-wrap:anywhere}
 .vid-v{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0B1226;border:1px solid rgba(255,255,255,.12);border-radius:26px}
+.vid-v.vid-hoch{aspect-ratio:9/16;max-width:360px}
 .vid-hint{color:var(--mut);font-size:14px;line-height:1.6;margin:14px 0 0}
 .vid-hint a{color:#8CC4FF;display:inline-block;padding:11px 0}
