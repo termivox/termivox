@@ -32,6 +32,7 @@ a{color:var(--brass-light);}
 header{border-bottom:1px solid var(--line); padding:8px max(32px, calc((100% - 640px) / 2 + 24px)); display:flex; justify-content:space-between; align-items:center;
   position:sticky; top:0; z-index:10; background:rgba(18,16,13,0.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);}
 .logo{display:flex; align-items:center; gap:10px; min-height:44px; font-family:'Bricolage Grotesque',system-ui,sans-serif; font-weight:600; font-size:1.2rem; text-decoration:none; color:var(--paper);}
+.logo img{display:block;flex:none}
 .back{font-family:'Instrument Sans',system-ui,sans-serif; font-size:0.82rem; font-weight:600; color:var(--brass-light); text-decoration:none; display:flex; align-items:center; gap:6px; min-height:44px;}
 .back:hover{color:var(--paper);}
 main{max-width:640px; margin:0 auto; padding:48px 24px 80px;}
@@ -67,7 +68,7 @@ main > p.intro{color:var(--paper-dim); font-size:0.98rem; margin-bottom:32px; ma
 <header>
   <a href="index.html" class="back">← Startseite</a>
   <a href="index.html" class="logo">
-    <svg width="22" height="22" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="4" fill="none" stroke="#C9A15D" stroke-width="1.6"/><path d="M9 16l5 5 9-10" fill="none" stroke="#C9A15D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <img src="termivox-logo.svg" alt="" width="28" height="28">
     Termivox
   </a>
 </header>
