@@ -534,7 +534,7 @@
           return meldePayPal(st.bestellnummer, String(data.subscriptionID));
         },
         onCancel: () => ppFehler('Die Zahlung wurde abgebrochen. Sie können es mit dem PayPal-Knopf jederzeit erneut versuchen.'),
-        onError: () => ppFehler(MELDUNG_FEHLER)
+        onError: (err) => { console.error('PayPal-Fehler:', err); ppFehler(MELDUNG_FEHLER); }
       }).render('#ppContainer').catch(() => ppFehler(MELDUNG_FEHLER));
     }).catch(() => ppFehler('PayPal konnte nicht geladen werden. Bitte laden Sie die Seite neu oder schreiben Sie uns an termivox@gmail.com.'));
   }
@@ -595,16 +595,19 @@
       return m;
     }).filter(m => m.name);
 
+    let schritt = 'bestellung';
     try {
       /* 1) Bestellung anlegen (außer bei Link von bestellen.html: dort gibt es die Nummer schon) */
       const bestellnummer = nurEinrichtung ? nummerAusLink : await holeBestellnummer();
       st.bestellnummer = bestellnummer;
 
       /* 2) Angaben zur Einrichtung senden */
+      schritt = 'einrichtung';
       const d = await post(URL_EINRICHTUNG, { bestellnummer, salon, dienstleistungen, mitarbeiter });
 
       /* 3) Nur bei status "ok" weiter, sonst freundliche Meldung und NICHT zu PayPal */
       if (!d || d.status !== 'ok') {
+        console.error('Anmeldung: Einrichtung nicht ok, Antwort:', d);
         if (JSON.stringify(d || '').indexOf('kunden_id_vergeben') > -1) {
           st.kundenId = null;
           zeigeFehler(MELDUNG_VERGEBEN);
@@ -614,8 +617,10 @@
         setBusy(false);
         return;
       }
+      setBusy(false);
       if (nurEinrichtung) erfolg(); else zeigePayPal();
     } catch (err) {
+      console.error('Anmeldung fehlgeschlagen im Schritt "' + schritt + '":', err);
       zeigeFehler(MELDUNG_FEHLER);
       setBusy(false);
     }
