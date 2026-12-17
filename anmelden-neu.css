@@ -1,0 +1,72 @@
+/* Termivox Anmeldeformular. Grundstil, Schriften, Kopf und Fuß kommen aus index-neu.css, Knöpfe und Eingaben
+   (Optik wie bestellen.html) teils aus bestellen-neu.css. Hier nur, was nur dieses Formular braucht. */
+
+:root{--paper-dim:var(--mut);--bad:#FFB4B4}
+
+.an-hero{position:relative}
+.an-in{position:relative;max-width:800px;padding-top:32px;padding-bottom:28px}
+.an-h1{font-weight:900;font-size:clamp(36px,5.4vw,64px);line-height:1;margin-top:20px;color:#fff}
+.an-sec{max-width:800px;padding-bottom:110px}
+
+/* Karten: gleiche Optik wie die Bestellkarte, nie breiter als der Platz */
+.an-card{min-width:0;max-width:100%;margin:0 0 20px;padding:clamp(20px,3.6vw,34px);background:linear-gradient(160deg,rgba(20,32,62,.92),rgba(9,15,32,.92))}
+.an-card h2{font-family:var(--fh);letter-spacing:-.03em;font-size:clamp(22px,3vw,26px);font-weight:800;color:#fff;margin:0 0 6px}
+.card-sub{margin:0 0 18px;color:var(--mut);font-size:15px;line-height:1.55}
+.note{margin:8px 0 0;font-size:13px;line-height:1.55;color:#8D9EC0}
+.an-card form,#anmeldeForm{min-width:0}
+
+/* Felder */
+.field{margin:0 0 16px;min-width:0}
+.field label{display:block;font-size:15px;color:var(--mut2)}
+.field input:not([type=checkbox]),.field select{display:block;width:100%;max-width:100%;min-width:0;min-height:54px;margin-top:6px;padding:0 16px;border-radius:14px;border:1px solid #3A4F80;background:#070C1A;color:#fff;font:17px var(--fb);color-scheme:dark}
+.field input::placeholder{color:#5D6E92}
+.field input:focus,.field select:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px rgba(77,163,255,.35)}
+.field input:disabled{opacity:.5;cursor:not-allowed}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.row3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Haken */
+.tag-geschlossen,.field label.tag-geschlossen{display:flex;align-items:flex-start;gap:12px;margin:0;min-height:44px;padding:8px 0;font-size:15px;line-height:1.5;color:var(--mut2);cursor:pointer}
+.tag-geschlossen input[type=checkbox]{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--acc);cursor:pointer}
+
+/* Tarife */
+.tarif-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tarif-btn{display:flex;flex-direction:column;gap:6px;min-width:0;padding:16px 18px;text-align:left;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--tx);font:15px var(--fb);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.tarif-btn:hover{border-color:rgba(77,163,255,.6);transform:translateY(-2px)}
+.tarif-btn.active{border-color:var(--acc);background:rgba(77,163,255,.16);box-shadow:0 0 0 2px var(--acc) inset}
+.tarif-btn .name{font-family:var(--fh);font-size:20px;font-weight:800;color:#fff}
+.tarif-btn .price{font-size:15px;color:var(--mut2)}
+
+/* Dienstleistungen und Mitarbeiter */
+#mitarbeiterSection,#dienstleistungenSection{display:none}
+.dienst-row,.mitarbeiter-block{position:relative;min-width:0;margin-bottom:14px;padding:46px 18px 18px;border-radius:18px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)}
+.mitarbeiter-block>label{display:block;margin-bottom:8px;font-size:15px;color:var(--mut2)}
+.remove-btn{position:absolute;top:2px;right:2px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:none;color:#FF8F8F;font-size:18px;line-height:1;cursor:pointer}
+.add-btn{width:100%;min-height:48px;padding:0 16px;border-radius:14px;border:1.5px dashed rgba(77,163,255,.55);background:transparent;color:#BFDDFF;font:600 15px var(--fb);cursor:pointer}
+.add-btn:hover{border-color:var(--acc);background:rgba(77,163,255,.08)}
+.dienst-checkboxes{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.dienst-check,.field .dienst-check{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(77,163,255,.5);background:rgba(77,163,255,.12);color:#D7E9FF;font-size:14px;cursor:pointer;overflow-wrap:anywhere}
+.dienst-check input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--acc)}
+.dienst-check.checked{background:var(--acc);color:#06101F;font-weight:600}
+
+.calendar-hint{margin:0 0 16px;padding:16px 18px;border-radius:16px;background:rgba(77,163,255,.08);border:1px solid rgba(77,163,255,.35);color:#D7E9FF;font-size:15px;line-height:1.6}
+.calendar-hint a{color:#8CC4FF}
+
+/* Knopf, Meldungen, PayPal */
+.btn-submit{width:100%;margin-top:8px}
+.btn-submit:disabled{opacity:.55;cursor:not-allowed;transform:none}
+#erfolg,#fehler{display:none;margin:0 0 20px;padding:18px 20px;border-radius:16px;font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+#erfolg{background:rgba(127,214,168,.08);border:1px solid rgba(127,214,168,.4);color:#E6FFF2}
+#fehler{background:rgba(255,143,143,.1);border:1px solid rgba(255,143,143,.5);color:#FFD3D3}
+#ppContainer{min-height:55px;max-width:100%}
+#ppFehler{color:var(--bad);font-size:15px}
+#ppFehler:empty{display:none}
+
+@media (max-width:560px){
+  .an-in{padding-top:20px}
+  .tarif-options{grid-template-columns:minmax(0,1fr)}
+  .row3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .row3>.field:first-child{grid-column:1 / -1}
+  .dienst-row,.mitarbeiter-block{padding:46px 14px 14px}
+}

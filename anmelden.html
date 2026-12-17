@@ -2,103 +2,51 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Termivox — Jetzt einrichten</title>
 <meta name="description" content="Termivox einrichten: Angaben zu Betrieb, Öffnungszeiten, Leistungen und Team senden und den persönlichen Chat-Link für Ihre Kunden erhalten.">
-<meta name="theme-color" content="#15130F">
+<meta name="theme-color" content="#060913">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/termivox-logo.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style>
-/* Schriften lokal (OFL-Lizenz in fonts/) – keine Aufrufe an fremde Server */
-@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/bricolage-grotesque-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/bricolage-grotesque-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/bricolage-grotesque-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-sans-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/instrument-sans-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/instrument-sans-latin-600-normal.woff2) format('woff2')}
-</style>
-<style>
-:root{
-  --ink:#15130F; --ink-2:#1C1912; --ink-3:#231F16;
-  --paper:#F3EEE2; --paper-dim:#B9B09A;
-  --brass:#C99A3C; --brass-light:#E2BD6C; --brass-dim:#8A6C2C;
-  --line:rgba(243,238,226,0.12); --good:#7FB07A; --bad:#C97A6E;
-}
-*{margin:0;padding:0;box-sizing:border-box;}
-body{background:var(--ink); color:var(--paper); font-family:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif; padding:32px 20px 64px;}
-h1,h2{font-family:'Bricolage Grotesque',system-ui,sans-serif; font-weight:600;}
-.wrap{max-width:680px; margin:0 auto;}
-.zurueck{display:inline-flex; align-items:center; gap:8px; min-height:44px; margin-bottom:4px; color:var(--paper-dim); font-size:0.9rem; font-weight:500; text-decoration:none;}
-.zurueck:hover{color:var(--paper);}
-header{margin-bottom:28px;}
-.logo{display:flex; align-items:center; gap:10px; min-height:44px; font-family:'Bricolage Grotesque',system-ui,sans-serif; font-weight:600; font-size:1.2rem; text-decoration:none; color:var(--paper); margin-bottom:0;}
-.logo img{display:block;flex:none}
-h1{font-size:1.7rem; margin-bottom:8px;}
-.sub{color:var(--paper-dim); font-size:0.92rem;}
-
-.card{background:var(--ink-3); border:1px solid var(--line); border-radius:10px; padding:26px 24px; margin-bottom:20px;}
-.card h2{font-size:1.05rem; margin-bottom:6px; color:var(--brass-light);}
-.card .card-sub{font-size:0.8rem; color:var(--paper-dim); margin-bottom:18px;}
-.field{margin-bottom:16px;}
-.field label{display:block; font-size:0.82rem; color:var(--paper-dim); margin-bottom:6px;}
-.field input, .field select{width:100%; padding:11px 13px; border-radius:5px; border:1px solid var(--line); background:var(--ink-2); color:var(--paper); font-size:0.92rem; font-family:inherit;}
-.field input:not([type="checkbox"]), .field select{min-height:48px;}
-.field input:focus, .field select:focus{outline:none; border-color:var(--brass);}
-.row2{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
-.row3{display:grid; grid-template-columns:2fr 1fr 1fr; gap:10px;}
-.tag-geschlossen, .field .tag-geschlossen{display:flex; align-items:center; gap:10px; margin:6px 0 0; min-height:44px; font-size:0.8rem; color:var(--paper-dim); cursor:pointer;}
-.tag-geschlossen input[type="checkbox"], .dienst-check input[type="checkbox"]{width:24px; height:24px; min-height:0; padding:0; margin:0; flex:none; accent-color:var(--brass); cursor:pointer;}
-
-.tarif-options{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:6px;}
-.tarif-btn{padding:14px 10px; border-radius:7px; border:1.5px solid var(--line); background:var(--ink-2); text-align:center; cursor:pointer; transition:border-color .15s;}
-.tarif-btn.active{border-color:var(--brass); background:rgba(201,154,60,0.1);}
-.tarif-btn .name{font-weight:600; font-size:0.88rem; margin-bottom:4px;}
-.tarif-btn .price{font-family:'Instrument Sans',system-ui,sans-serif; font-size:0.78rem; color:var(--paper-dim);}
-
-.dienst-row, .mitarbeiter-block{background:var(--ink-2); border:1px solid var(--line); border-radius:7px; padding:16px; margin-bottom:12px; position:relative;}
-.remove-btn{position:absolute; top:0; right:0; width:44px; height:44px; display:flex; align-items:center; justify-content:center; padding:0; background:none; border:none; color:var(--bad); font-size:1.1rem; cursor:pointer; line-height:1;}
-.add-btn{width:100%; padding:11px; min-height:44px; border-radius:6px; border:1.5px dashed var(--brass-dim); background:transparent; color:var(--brass-light); font-size:0.85rem; cursor:pointer; margin-bottom:4px;}
-.add-btn:hover{border-color:var(--brass);}
-
-.dienst-checkboxes{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;}
-.dienst-check{display:flex; align-items:center; gap:5px; min-height:44px; background:var(--ink-3); border:1px solid var(--line); border-radius:5px; padding:0 12px; font-size:0.8rem; cursor:pointer;}
-.dienst-check.checked{border-color:var(--brass); color:var(--brass-light);}
-.dienst-check input{width:auto; margin:0;}
-
-.calendar-hint{background:rgba(201,154,60,0.08); border:1px solid var(--brass-dim); border-radius:6px; padding:12px 14px; font-size:0.8rem; color:var(--paper-dim); margin-bottom:16px; line-height:1.5;}
-.calendar-hint a{color:var(--brass-light);}
-
-.btn-submit{width:100%; padding:15px; border-radius:6px; border:none; background:var(--brass); color:var(--ink); font-weight:700; font-family:'Instrument Sans',system-ui,sans-serif; font-size:0.95rem; cursor:pointer; margin-top:8px;}
-.btn-submit:hover{background:var(--brass-light);}
-.btn-submit:disabled{opacity:0.5; cursor:not-allowed;}
-
-#erfolg, #fehler{display:none; padding:20px; border-radius:8px; text-align:center; margin-bottom:20px;}
-#erfolg{background:rgba(127,176,122,0.12); border:1px solid var(--good); color:var(--good);}
-#fehler{background:rgba(201,122,110,0.12); border:1px solid var(--bad); color:var(--bad);}
-.note{font-size:0.78rem; color:var(--paper-dim); margin-top:6px; line-height:1.5;}
-#mitarbeiterSection, #dienstleistungenSection{display:none;}
-.hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
-#ppContainer{min-height:55px;}
-</style>
+<link rel="stylesheet" href="index-neu.css">
+<link rel="stylesheet" href="bestellen-neu.css">
+<link rel="stylesheet" href="anmelden-neu.css">
 </head>
 <body>
-<div class="wrap">
-  <a class="zurueck" href="index.html"><span aria-hidden="true">←</span> Startseite</a>
-  <header>
-    <a href="index.html" class="logo">
-      <img src="termivox-logo.svg" alt="" width="28" height="28">
-      Termivox
-    </a>
-    <h1>Jetzt einrichten</h1>
-    <p class="sub">Füllen Sie die Angaben zu Ihrem Betrieb aus — der Chat-Assistent wird danach für Sie vorbereitet.</p>
-  </header>
+<div class="page">
+<a class="skip" href="#inhalt">Zum Inhalt</a>
 
+<div class="topbar">Jetzt bestellen: Der erste Monat ist kostenlos.</div>
+
+<header class="wrap head">
+  <a class="logo" href="index.html" aria-label="Termivox – Startseite">
+    <img src="termivox-logo.svg" alt="" width="28" height="28">
+    <span class="h" style="font-weight:800;font-size:22px">Termivox</span>
+  </a>
+  <nav class="nav" aria-label="Hauptmenü">
+    <a href="funktionen.html">Funktionen</a><a href="branchen/index.html">Branchen</a><a href="preise.html">Preise</a><a href="demo.html">Demo</a><a href="dashboard.html">Login</a>
+  </nav>
+  <a class="btn btn-p btn-sm" href="bestellen.html">Jetzt bestellen</a>
+</header>
+
+<main id="inhalt" tabindex="-1">
+
+<section class="an-hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap an-in">
+    <div class="badge">Einrichten</div>
+    <h1 class="h an-h1">Jetzt einrichten</h1>
+    <p class="lead">Füllen Sie die Angaben zu Ihrem Betrieb aus — der Chat-Assistent wird danach für Sie vorbereitet.</p>
+  </div>
+</section>
+
+<section class="wrap sec an-sec">
   <div id="erfolg">✓ Vielen Dank! Sie erhalten in wenigen Minuten eine E-Mail mit Ihrem persönlichen Chat-Link.</div>
-  <div id="fehler">Es gab ein Problem beim Absenden. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt an termivox@gmail.com.</div>
+  <div id="fehler" role="alert">Es gab ein Problem beim Absenden. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt an termivox@gmail.com.</div>
 
   <form id="anmeldeForm">
-    <div class="card">
+    <div class="glass an-card">
       <h2>Ihr Betrieb</h2>
       <div class="field">
         <label>Name des Betriebs</label>
@@ -144,31 +92,31 @@ h1{font-size:1.7rem; margin-bottom:8px;}
       </div>
     </div>
 
-    <div class="card">
+    <div class="glass an-card">
       <h2>Öffnungszeiten</h2>
       <div id="oeffnungszeitenFelder"></div>
     </div>
 
-    <div class="card">
+    <div class="glass an-card">
       <h2>Gewünschter Tarif</h2>
       <div class="tarif-options" id="tarifOptions">
-        <div class="tarif-btn" data-tarif="starter">
-          <div class="name">Starter</div>
-          <div class="price">49 €/Monat</div>
-        </div>
-        <div class="tarif-btn" data-tarif="professional">
-          <div class="name">Professional</div>
-          <div class="price">89 €/Monat</div>
-        </div>
-        <div class="tarif-btn" data-tarif="business">
-          <div class="name">Business</div>
-          <div class="price">149 €/Monat</div>
-        </div>
+        <button type="button" class="tarif-btn" data-tarif="starter">
+          <span class="name">Starter</span>
+          <span class="price">49 €/Monat</span>
+        </button>
+        <button type="button" class="tarif-btn" data-tarif="professional">
+          <span class="name">Professional</span>
+          <span class="price">89 €/Monat</span>
+        </button>
+        <button type="button" class="tarif-btn" data-tarif="business">
+          <span class="name">Business</span>
+          <span class="price">149 €/Monat</span>
+        </button>
       </div>
       <p class="note">Zzgl. einmaliger Einrichtungsgebühr von 99 € (fällig nach dem kostenlosen ersten Monat).</p>
     </div>
 
-    <div class="card" id="standortSection" style="display:none;">
+    <div class="glass an-card" id="standortSection" style="display:none;">
       <h2>Standort</h2>
       <div class="card-sub">Bei Business mit mehreren Standorten: für welchen Standort gelten diese Angaben?</div>
       <div class="field" style="margin-bottom:0;">
@@ -178,7 +126,7 @@ h1{font-size:1.7rem; margin-bottom:8px;}
       <p class="note">Bei nur einem Standort einfach "Hauptstandort" eintragen oder leer lassen. Für weitere Standorte füllen Sie dieses Formular einfach noch einmal aus.</p>
     </div>
 
-    <div class="card" id="standardKalenderSection" style="display:none;">
+    <div class="glass an-card" id="standardKalenderSection" style="display:none;">
       <h2>Ihr Google-Kalender</h2>
       <div class="calendar-hint">
         Für Ihren Kalender erstellen wir Ihnen automatisch einen, falls Sie noch keinen haben. Nutzen Sie bereits einen bestehenden, tragen Sie stattdessen dessen ID ein.
@@ -193,14 +141,14 @@ h1{font-size:1.7rem; margin-bottom:8px;}
       </div>
     </div>
 
-    <div class="card" id="dienstleistungenSection">
+    <div class="glass an-card" id="dienstleistungenSection">
       <h2>Ihre Dienstleistungen</h2>
       <div class="card-sub">Preise und Dauer, wie sie später im Chat genannt werden.</div>
       <div id="dienstleistungenListe"></div>
       <button type="button" class="add-btn" id="addDienstBtn">+ Dienstleistung hinzufügen</button>
     </div>
 
-    <div class="card" id="mitarbeiterSection">
+    <div class="glass an-card" id="mitarbeiterSection">
       <h2>Ihre Mitarbeiter</h2>
       <div class="card-sub">Jeder Mitarbeiter, der über den Chat buchbar sein soll.</div>
       <div class="calendar-hint">
@@ -210,7 +158,7 @@ h1{font-size:1.7rem; margin-bottom:8px;}
       <button type="button" class="add-btn" id="addMitarbeiterBtn">+ Mitarbeiter hinzufügen</button>
     </div>
 
-    <div class="card" id="bestellRechtliches">
+    <div class="glass an-card" id="bestellRechtliches">
       <h2>Bestellung</h2>
       <div class="card-sub">Monat 1 ist kostenlos, heute wird nichts abgebucht. Alle Preise ohne Umsatzsteuer (Kleinunternehmerregelung nach § 19 UStG). Zahlung über PayPal. Jederzeit kündbar, die Kündigung wirkt zum Ende des laufenden Monats.</div>
       <label class="tag-geschlossen">
@@ -227,15 +175,57 @@ h1{font-size:1.7rem; margin-bottom:8px;}
       </label>
     </div>
 
-    <button type="submit" class="btn-submit" id="submitBtn">Weiter zu PayPal</button>
+    <button type="submit" class="btn btn-p btn-submit" id="submitBtn">Weiter zu PayPal</button>
   </form>
 
-  <div class="card" id="zahlung" style="display:none;">
+  <div class="glass an-card" id="zahlung" style="display:none;">
     <h2>Fast geschafft: Zahlung über PayPal</h2>
     <div class="card-sub">Ihre Angaben sind gespeichert. Starten Sie jetzt Ihr Abo über PayPal. Der erste Monat ist kostenlos, heute wird nichts abgebucht.</div>
     <div id="ppContainer"></div>
-    <p class="note" id="ppFehler" role="alert" style="color:var(--bad);"></p>
+    <p class="note" id="ppFehler" role="alert"></p>
+</section>
+</main>
+
+
+<footer class="foot">
+  <div class="wrap foot-g">
+    <div class="foot-about">
+      <a class="logo" href="index.html" aria-label="Termivox – Startseite"><img src="termivox-logo.svg" alt="" width="28" height="28"><span class="h" style="font-weight:800;font-size:18px">Termivox</span></a>
+      <p>Der KI-Terminassistent, der Anfragen beantwortet, während Sie arbeiten.</p>
+    </div>
+    <nav aria-labelledby="fh-produkt">
+      <h2 class="foot-h" id="fh-produkt">Produkt</h2>
+      <ul class="foot-l">
+        <li><a href="funktionen.html">Funktionen</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="branchen/index.html">Branchen</a></li>
+        <li><a href="preise.html">Preise</a></li>
+        <li><a href="bestellen.html">Bestellen</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="fh-unternehmen">
+      <h2 class="foot-h" id="fh-unternehmen">Unternehmen</h2>
+      <ul class="foot-l">
+        <li><a href="ueber-uns.html">Über uns</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="hilfe.html">Hilfe für Betriebe</a></li>
+        <li><a href="mailto:termivox@gmail.com">Kontakt</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="fh-recht">
+      <h2 class="foot-h" id="fh-recht">Rechtliches</h2>
+      <ul class="foot-l">
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="agb.html">AGB</a></li>
+      </ul>
+    </nav>
   </div>
+  <div class="wrap foot-b">
+    <span>© 2026 Termivox. Alle Rechte vorbehalten.</span>
+    <span>Made for Salons, Studios &amp; Handwerk.</span>
+  </div>
+</footer>
 </div>
 
 <script>
