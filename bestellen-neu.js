@@ -184,8 +184,13 @@
   }
   function scheitern() { setBusy(false); fehler(MELDUNG_FEHLER); }
 
-  function danke() {
+  function danke(bestellnummer) {
     var d = st.daten;
+    /* Hinweis mit Link zum Einrichtungsformular (Bestellnummer im Link) */
+    if (bestellnummer) {
+      $('d-einrichtung-link').setAttribute('href', 'anmelden.html?bestellnummer=' + encodeURIComponent(bestellnummer));
+      $('d-einrichtung').hidden = false;
+    }
     $('d-titel').textContent = 'Geschafft, ' + d.ansprechperson + '.';
     $('d-text').textContent = 'Ihr erster Monat läuft. Wir melden uns in Kürze bei Ihnen unter ' + d.email + ', um Ihren Assistenten für ' + d.betrieb + ' einzurichten.';
     setBusy(false);
@@ -194,7 +199,7 @@
 
   function bestaetigen(bestellnummer, aboId) {
     st.offen = { bestellnummer: bestellnummer, aboId: aboId };
-    return meldePayPal(bestellnummer, aboId).then(function () { st.offen = null; danke(); }).catch(scheitern);
+    return meldePayPal(bestellnummer, aboId).then(function () { st.offen = null; danke(bestellnummer); }).catch(scheitern);
   }
 
   function renderPayPal(pp) {
