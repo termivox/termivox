@@ -78,6 +78,8 @@ h1{font-size:1.7rem; margin-bottom:8px;}
 #fehler{background:rgba(201,122,110,0.12); border:1px solid var(--bad); color:var(--bad);}
 .note{font-size:0.78rem; color:var(--paper-dim); margin-top:6px; line-height:1.5;}
 #mitarbeiterSection, #dienstleistungenSection{display:none;}
+.hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
+#ppContainer{min-height:55px;}
 </style>
 </head>
 <body>
@@ -102,9 +104,43 @@ h1{font-size:1.7rem; margin-bottom:8px;}
         <label>Name des Betriebs</label>
         <input type="text" id="salonName" required placeholder="z.B. Schmidt &amp; Söhne">
       </div>
-      <div class="field">
-        <label>E-Mail-Adresse</label>
-        <input type="email" id="email" required placeholder="ihre@email.de">
+      <div id="bestellFelder">
+        <div class="field">
+          <label for="email">E-Mail-Adresse</label>
+          <input type="email" id="email" name="email" maxlength="120" autocomplete="email" inputmode="email" required placeholder="ihre@email.de">
+        </div>
+        <div class="field">
+          <label for="branche">Branche</label>
+          <select id="branche" name="branche" required>
+            <option value="">Bitte wählen</option>
+            <option>Friseursalon</option>
+            <option>Kosmetikstudio</option>
+            <option>Nagelstudio</option>
+            <option>Massage</option>
+            <option>Physiotherapie</option>
+            <option>Handwerk</option>
+            <option>Praxis</option>
+            <option>Fitnessstudio</option>
+            <option>Autowerkstatt</option>
+            <option>Anderes</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ort">Ort</label>
+          <input type="text" id="ort" name="ort" maxlength="60" autocomplete="address-level2" required>
+        </div>
+        <div class="field">
+          <label for="ansprechperson">Ansprechperson</label>
+          <input type="text" id="ansprechperson" name="ansprechperson" maxlength="80" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="telefon">Telefon</label>
+          <input type="tel" id="telefon" name="telefon" maxlength="40" autocomplete="tel" inputmode="tel" required>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
       </div>
     </div>
 
@@ -116,11 +152,11 @@ h1{font-size:1.7rem; margin-bottom:8px;}
     <div class="card">
       <h2>Gewünschter Tarif</h2>
       <div class="tarif-options" id="tarifOptions">
-        <div class="tarif-btn" data-tarif="standard">
+        <div class="tarif-btn" data-tarif="starter">
           <div class="name">Starter</div>
           <div class="price">49 €/Monat</div>
         </div>
-        <div class="tarif-btn" data-tarif="pro">
+        <div class="tarif-btn" data-tarif="professional">
           <div class="name">Professional</div>
           <div class="price">89 €/Monat</div>
         </div>
@@ -174,12 +210,70 @@ h1{font-size:1.7rem; margin-bottom:8px;}
       <button type="button" class="add-btn" id="addMitarbeiterBtn">+ Mitarbeiter hinzufügen</button>
     </div>
 
-    <button type="submit" class="btn-submit" id="submitBtn">Angaben absenden</button>
+    <div class="card" id="bestellRechtliches">
+      <h2>Bestellung</h2>
+      <div class="card-sub">Monat 1 ist kostenlos, heute wird nichts abgebucht. Alle Preise ohne Umsatzsteuer (Kleinunternehmerregelung nach § 19 UStG). Zahlung über PayPal. Jederzeit kündbar, die Kündigung wirkt zum Ende des laufenden Monats.</div>
+      <label class="tag-geschlossen">
+        <input type="checkbox" id="unternehmer" required>
+        <span>Ich bestelle als Unternehmer für meinen Betrieb.</span>
+      </label>
+      <label class="tag-geschlossen">
+        <input type="checkbox" id="datenschutz" required>
+        <span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen.</span>
+      </label>
+      <label class="tag-geschlossen">
+        <input type="checkbox" id="agb" required>
+        <span>Ich habe die <a href="agb.html" target="_blank" rel="noopener">AGB</a> gelesen und akzeptiere sie.</span>
+      </label>
+    </div>
+
+    <button type="submit" class="btn-submit" id="submitBtn">Weiter zu PayPal</button>
   </form>
+
+  <div class="card" id="zahlung" style="display:none;">
+    <h2>Fast geschafft: Zahlung über PayPal</h2>
+    <div class="card-sub">Ihre Angaben sind gespeichert. Starten Sie jetzt Ihr Abo über PayPal. Der erste Monat ist kostenlos, heute wird nichts abgebucht.</div>
+    <div id="ppContainer"></div>
+    <p class="note" id="ppFehler" role="alert" style="color:var(--bad);"></p>
+  </div>
 </div>
 
 <script>
-  const SIGNUP_API = 'https://n8n.termivox.com/webhook/kunden-signup';
+  /* LIVE-Werte (echtes PayPal), gleich wie in bestellen-neu.js. Die Client-ID ist öffentlich. */
+  const PAYPAL_CLIENT_ID = 'BAAVn7kHOhWjPfeCYvzNlZfhO4uODYGW2LCfMeZkZgO1-mq-yfIwvyb3SzGzglSBCoi03Mi-0hY0haorwA';
+  const PLAN_IDS = {
+    starter: 'P-1PJ42645DE559412KNLH5CBQ',
+    professional: 'P-92D53723E6157090BNLH5DFI',
+    business: 'P-8C243839HV1446417NLH5D2Y'
+  };
+  const URL_BESTELLUNG = 'https://n8n.termivox.com/webhook/bestellung';
+  const URL_EINRICHTUNG = 'https://n8n.termivox.com/webhook/einrichtung';
+  const URL_PAYPAL = 'https://n8n.termivox.com/webhook/bestellung-paypal';
+  const PAYPAL_SDK = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(PAYPAL_CLIENT_ID) + '&vault=true&intent=subscription&currency=EUR';
+  const TIMEOUT_MS = 15000;
+  const MELDUNG_FEHLER = 'Das hat leider nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt an termivox@gmail.com.';
+  const MELDUNG_VERGEBEN = 'Diese Kennung für Ihren Betrieb ist leider schon vergeben. Bitte senden Sie das Formular noch einmal ab, wir vergeben dann automatisch eine neue. Ihre Angaben bleiben erhalten.';
+
+  /* Zustand nur im Arbeitsspeicher */
+  const st = {
+    busy: false,
+    tarif: null,
+    kundenId: null, kundenName: null,   // pro Betriebsname einmal erzeugt, bei "vergeben" neu
+    bestellung: null,                   // { schluessel, nummer }: gleiche Angaben nach Abbruch = gleiche Bestellung
+    bestellnummer: null,                // für PayPal
+    offen: null                         // PayPal hat genehmigt, Meldung an uns fehlt noch: { bestellnummer, aboId }
+  };
+
+  /* Kommt man von bestellen.html (Direkt-Bestellung), ist die Bestellung schon bezahlt: Link enthält die Bestellnummer.
+     Dann nur noch die Einrichtung senden, keine neue Bestellung und kein PayPal. */
+  const nummerAusLink = (new URLSearchParams(location.search).get('bestellnummer') || '').trim().slice(0, 64);
+  const nurEinrichtung = nummerAusLink !== '';
+  if (nurEinrichtung) {
+    document.getElementById('bestellFelder').style.display = 'none';
+    document.getElementById('bestellRechtliches').style.display = 'none';
+    document.querySelectorAll('#bestellFelder [required], #bestellRechtliches [required]').forEach(el => el.removeAttribute('required'));
+    document.getElementById('submitBtn').textContent = 'Angaben absenden';
+  }
 
   const tage = [
     { key: 'mo', label: 'Montag' },
@@ -329,12 +423,12 @@ h1{font-size:1.7rem; margin-bottom:8px;}
       document.getElementById('tarifOptions').dataset.selected = tarif;
 
       document.getElementById('dienstleistungenSection').style.display = 'block';
-      document.getElementById('mitarbeiterSection').style.display = (tarif === 'pro' || tarif === 'business') ? 'block' : 'none';
+      document.getElementById('mitarbeiterSection').style.display = (tarif === 'professional' || tarif === 'business') ? 'block' : 'none';
       document.getElementById('standortSection').style.display = (tarif === 'business') ? 'block' : 'none';
-      document.getElementById('standardKalenderSection').style.display = (tarif === 'standard') ? 'block' : 'none';
+      document.getElementById('standardKalenderSection').style.display = (tarif === 'starter') ? 'block' : 'none';
 
       if (dienstZaehler === 0) dienstHinzufuegen();
-      if ((tarif === 'pro' || tarif === 'business') && mitarbeiterZaehler === 0) mitarbeiterHinzufuegen();
+      if ((tarif === 'professional' || tarif === 'business') && mitarbeiterZaehler === 0) mitarbeiterHinzufuegen();
     });
   });
 
@@ -344,23 +438,144 @@ h1{font-size:1.7rem; margin-bottom:8px;}
       .replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
   }
 
+  function post(url, body) {
+    const ctrl = window.AbortController ? new AbortController() : null;
+    const timer = setTimeout(() => { if (ctrl) ctrl.abort(); }, TIMEOUT_MS);
+    return fetch(url, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+      signal: ctrl ? ctrl.signal : undefined, credentials: 'omit', cache: 'no-store'
+    }).then(r => r.text().then(t => {
+      let d = null; try { d = t ? JSON.parse(t) : null; } catch (e) { d = null; }
+      if (!r.ok) throw new Error('status');
+      return d;
+    })).finally(() => clearTimeout(timer));
+  }
+
+  function zeigeFehler(text) {
+    const f = document.getElementById('fehler');
+    f.textContent = text || '';
+    f.style.display = text ? 'block' : 'none';
+    if (text) f.scrollIntoView({ block: 'center' });
+  }
+
+  function setBusy(an, text) {
+    st.busy = an;
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = an;
+    btn.textContent = an ? text : (nurEinrichtung ? 'Angaben absenden' : 'Weiter zu PayPal');
+  }
+
+  function wert(id, max) { return String(document.getElementById(id).value || '').replace(/\s+/g, ' ').trim().slice(0, max); }
+
+  /* Bestellung anlegen (gleiche Felder und Endpunkt wie bestellen-neu.js).
+     Gleiche Angaben nach Abbruch: vorhandene Bestellnummer wiederverwenden, keine Doppelbestellung. */
+  function holeBestellnummer() {
+    const body = {
+      betrieb: wert('salonName', 80), branche: wert('branche', 40), ort: wert('ort', 60),
+      ansprechperson: wert('ansprechperson', 80), email: wert('email', 120), telefon: wert('telefon', 40),
+      tarif: st.tarif, unternehmer: true, datenschutz: true, agb: true,
+      website: String(document.getElementById('website').value || '').slice(0, 200)
+    };
+    const schluessel = JSON.stringify(body);
+    if (st.bestellung && st.bestellung.schluessel === schluessel) return Promise.resolve(st.bestellung.nummer);
+    return post(URL_BESTELLUNG, body).then(d => {
+      if (!d || d.success !== true || d.bestellnummer == null || String(d.bestellnummer).trim() === '') throw new Error('antwort');
+      const nr = String(d.bestellnummer).trim().slice(0, 64);
+      st.bestellung = { schluessel, nummer: nr };
+      return nr;
+    });
+  }
+
+  function erfolg() {
+    document.getElementById('anmeldeForm').style.display = 'none';
+    document.getElementById('zahlung').style.display = 'none';
+    zeigeFehler('');
+    document.getElementById('erfolg').style.display = 'block';
+    document.getElementById('erfolg').scrollIntoView({ block: 'center' });
+  }
+
+  /* ===== PayPal (Plan-Nummern und Ablauf wie in bestellen-neu.js) ===== */
+  let sdkPromise = null;
+  function ladePayPal() {
+    if (window.paypal && window.paypal.Buttons) return Promise.resolve(window.paypal);
+    if (sdkPromise) return sdkPromise;
+    sdkPromise = new Promise((ok, nein) => {
+      const s = document.createElement('script');
+      s.src = PAYPAL_SDK;
+      s.async = true;
+      s.setAttribute('data-namespace', 'paypal');
+      s.onload = () => { if (window.paypal && window.paypal.Buttons) ok(window.paypal); else nein(new Error('sdk')); };
+      s.onerror = () => { sdkPromise = null; if (s.parentNode) s.parentNode.removeChild(s); nein(new Error('sdk')); };
+      document.head.appendChild(s);
+    });
+    return sdkPromise;
+  }
+
+  function ppFehler(text) { document.getElementById('ppFehler').textContent = text || ''; }
+
+  function meldePayPal(bestellnummer, aboId) {
+    ppFehler('');
+    st.offen = { bestellnummer, aboId };
+    return post(URL_PAYPAL, { bestellnummer, paypal_abo_id: aboId }).then(d => {
+      if (d && d.success === false) throw new Error('antwort');
+      st.offen = null;
+      erfolg();
+    }).catch(() => ppFehler(MELDUNG_FEHLER));
+  }
+
+  function zeigePayPal() {
+    document.getElementById('anmeldeForm').style.display = 'none';
+    document.getElementById('zahlung').style.display = 'block';
+    document.getElementById('zahlung').scrollIntoView({ block: 'center' });
+    ladePayPal().then(pp => {
+      pp.Buttons({
+        fundingSource: pp.FUNDING && pp.FUNDING.PAYPAL,
+        style: { layout: 'horizontal', color: 'blue', shape: 'rect', label: 'subscribe', height: 55, tagline: false },
+        onClick: (data, actions) => {
+          ppFehler('');
+          if (st.busy) return actions.reject();
+          // PayPal hat das Abo schon genehmigt, nur die Meldung an uns fehlt: nur diese wiederholen, kein zweites Abo.
+          if (st.offen) { meldePayPal(st.offen.bestellnummer, st.offen.aboId); return actions.reject(); }
+          return actions.resolve();
+        },
+        createSubscription: (data, actions) => actions.subscription.create({ plan_id: PLAN_IDS[st.tarif], custom_id: st.bestellnummer }),
+        onApprove: (data) => {
+          if (!data || !data.subscriptionID) { ppFehler(MELDUNG_FEHLER); return; }
+          return meldePayPal(st.bestellnummer, String(data.subscriptionID));
+        },
+        onCancel: () => ppFehler('Die Zahlung wurde abgebrochen. Sie können es mit dem PayPal-Knopf jederzeit erneut versuchen.'),
+        onError: () => ppFehler(MELDUNG_FEHLER)
+      }).render('#ppContainer').catch(() => ppFehler(MELDUNG_FEHLER));
+    }).catch(() => ppFehler('PayPal konnte nicht geladen werden. Bitte laden Sie die Seite neu oder schreiben Sie uns an termivox@gmail.com.'));
+  }
+
   document.getElementById('anmeldeForm').addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (st.busy) return;
 
     const tarif = document.getElementById('tarifOptions').dataset.selected;
     if (!tarif) {
       alert('Bitte wählen Sie einen Tarif aus.');
       return;
     }
-
-    const submitBtn = document.getElementById('submitBtn');
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Wird gesendet…';
+    st.tarif = tarif;
+    zeigeFehler('');
+    setBusy(true, 'Wird gesendet…');
 
     const salonName = document.getElementById('salonName').value;
-    const kundenId = slugify(salonName) + '_' + Date.now().toString().slice(-5);
+    if (!st.kundenId || st.kundenName !== salonName) {
+      st.kundenId = slugify(salonName) + '_' + Date.now().toString().slice(-5);
+      st.kundenName = salonName;
+    }
+    const kundenId = st.kundenId;
 
-    const salon = { kunden_id: kundenId, salon_name: salonName, email: document.getElementById('email').value, tarif: tarif, standort_id: document.getElementById('standortId').value || 'Hauptstandort', calendar_id: document.getElementById('standardKalenderId').value || '', calendar_erstellen: tarif === 'standard' ? document.getElementById('standardKalenderErstellen').checked : false };
+    /* salon: ohne tarif und ohne email (beides kommt aus der Bestellung) */
+    const salon = { kunden_id: kundenId, salon_name: salonName };
+    const kalenderId = tarif === 'starter' ? document.getElementById('standardKalenderId').value.trim() : '';
+    if (kalenderId) salon.calendar_id = kalenderId;
+    salon.calendar_erstellen = !kalenderId;
+    const standort = tarif === 'business' ? (document.getElementById('standortId').value.trim() || 'Hauptstandort') : '';
+    if (standort) salon.standort_id = standort;
     tage.forEach(tag => {
       const geschlossen = document.getElementById(tag.key + '_geschlossen').checked;
       salon[tag.key + '_von'] = geschlossen ? '' : document.getElementById(tag.key + '_von').value;
@@ -374,15 +589,14 @@ h1{font-size:1.7rem; margin-bottom:8px;}
       preis: row.querySelector('.dienst-preis').value
     })).filter(d => d.name);
 
-    const mitarbeiter = Array.from(document.querySelectorAll('.mitarbeiter-block')).map(block => {
-      const m = {
-        name: block.querySelector('.mitarbeiter-name').value,
-        kalender_id: block.querySelector('.mitarbeiter-kalender').value,
-        kalender_erstellen: block.querySelector('.mitarbeiter-kalender-erstellen').checked,
-        geschlecht_kunden: block.querySelector('.mitarbeiter-geschlecht').value,
-        dienstleistungen: Array.from(block.querySelectorAll('.dienst-checkboxes input:checked')).map(i => i.value).join(', '),
-        so_geschlossen: 'ja'
-      };
+    const mitarbeiter = tarif === 'starter' ? [] : Array.from(document.querySelectorAll('.mitarbeiter-block')).map(block => {
+      const m = { name: block.querySelector('.mitarbeiter-name').value };
+      const kid = block.querySelector('.mitarbeiter-kalender').value.trim();
+      if (kid) m.kalender_id = kid;
+      m.kalender_erstellen = !kid;
+      m.dienstleistungen = Array.from(block.querySelectorAll('.dienst-checkboxes input:checked')).map(i => i.value).join(', ');
+      m.geschlecht_kunden = block.querySelector('.mitarbeiter-geschlecht').value;
+      m.so_geschlossen = 'ja';
       tage.forEach(tag => {
         const geschlossen = block.querySelector('.ma-' + tag.key + '-geschlossen').checked;
         m[tag.key + '_von'] = geschlossen ? '' : block.querySelector('.ma-' + tag.key + '-von').value;
@@ -392,19 +606,28 @@ h1{font-size:1.7rem; margin-bottom:8px;}
     }).filter(m => m.name);
 
     try {
-      const res = await fetch(SIGNUP_API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ kunden_id: kundenId, salon, dienstleistungen, mitarbeiter })
-      });
-      if (!res.ok) throw new Error('Fehler');
+      /* 1) Bestellung anlegen (außer bei Link von bestellen.html: dort gibt es die Nummer schon) */
+      const bestellnummer = nurEinrichtung ? nummerAusLink : await holeBestellnummer();
+      st.bestellnummer = bestellnummer;
 
-      document.getElementById('anmeldeForm').style.display = 'none';
-      document.getElementById('erfolg').style.display = 'block';
+      /* 2) Angaben zur Einrichtung senden */
+      const d = await post(URL_EINRICHTUNG, { bestellnummer, salon, dienstleistungen, mitarbeiter });
+
+      /* 3) Nur bei status "ok" weiter, sonst freundliche Meldung und NICHT zu PayPal */
+      if (!d || d.status !== 'ok') {
+        if (JSON.stringify(d || '').indexOf('kunden_id_vergeben') > -1) {
+          st.kundenId = null;
+          zeigeFehler(MELDUNG_VERGEBEN);
+        } else {
+          zeigeFehler(MELDUNG_FEHLER);
+        }
+        setBusy(false);
+        return;
+      }
+      if (nurEinrichtung) erfolg(); else zeigePayPal();
     } catch (err) {
-      document.getElementById('fehler').style.display = 'block';
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Angaben absenden';
+      zeigeFehler(MELDUNG_FEHLER);
+      setBusy(false);
     }
   });
 </script>
