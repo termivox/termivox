@@ -129,7 +129,7 @@
     // TEST-Workflow "TEST Assistent in 60 Sekunden (Startseite)". Antwortet erst, wenn Till ihn in n8n aktiviert.
     // Kein Schlüssel im Frontend. Bei Fehler, Timeout oder Nicht-OK: feste Antworten.
     var URL_ASSISTENT = 'https://n8n.termivox.com/webhook/test-assistent-60s-b';
-    var TIMEOUT_MS = 8000, MAX_NACHRICHTEN = 15;
+    var TIMEOUT_MS = 8000, MAX_NACHRICHTEN = 10;
     var chat = $('ta-chat'), msgs = $('ta-msgs'), inp = $('ta-in');
     var cfg = null, sitzung = '', anzahl = 0, offline = false, hinweis = false, busy = false;
 
@@ -188,7 +188,7 @@
     function senden(text) {
       text = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 300);
       if (!cfg || !text || busy) return;
-      if (anzahl >= MAX_NACHRICHTEN) { blase('Diese Vorschau ist auf 15 Nachrichten begrenzt. Danke fürs Ausprobieren!' + PILOT, 'm-b'); return; }
+      if (anzahl >= MAX_NACHRICHTEN) { blase('Diese Vorschau ist auf 10 Nachrichten begrenzt. Danke fürs Ausprobieren!' + PILOT, 'm-b'); return; }
       anzahl++; busy = true; blase(text, 'm-u'); inp.value = ''; tippt(true);
       var fertig = function (antwort, ok) { tippt(false); if (antwort) blase(antwort, ok ? 'm-ok' : 'm-b'); busy = false; if (anzahl >= MAX_NACHRICHTEN) chat.setAttribute('aria-disabled', 'true'); };
       var rueckfall = function () { var h = hinweis ? '' : PILOT; hinweis = true; offline = true; fertig(fest(text) + h, false); };
