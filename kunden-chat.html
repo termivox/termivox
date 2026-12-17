@@ -548,9 +548,29 @@ button,textarea,input{font:inherit; color:inherit;}
       });
   }
 
+  // ---- Demo-Begrenzung: nur für Demo-IDs (demo_… oder test_salon). Echte Kunden-IDs bleiben unberührt. ----
+  var DEMO_MAX = 10;
+  var DEMO_ENDE = 'Diese Demo ist auf 10 Nachrichten begrenzt. Danke fürs Ausprobieren! Möchten Sie Termivox mit Ihren echten Leistungen erleben? Der erste Monat ist kostenlos: https://termivox.com/bestellen.html';
+  var istDemo = /^demo_/.test(kunde) || kunde === 'test_salon';
+  var demoSchluessel = 'termivox_demo_nachrichten_' + kunde;
+  var demoAnzahl = 0, demoGesperrt = false;
+  if (istDemo) { try { demoAnzahl = parseInt(sessionStorage.getItem(demoSchluessel), 10) || 0; } catch (e) { /* kein sessionStorage: Zähler gilt nur bis zum Neuladen */ } }
+  function demoZaehle() {
+    demoAnzahl++;
+    try { sessionStorage.setItem(demoSchluessel, String(demoAnzahl)); } catch (e) { /* siehe oben */ }
+  }
+  function demoSperre() {
+    if (demoGesperrt) return;
+    demoGesperrt = true;
+    feld.disabled = true; sendenBtn.disabled = true; schnell.hidden = true;
+    feld.placeholder = 'Die Demo ist beendet';
+    addMsg('bot', DEMO_ENDE);
+  }
+
   function sende(text) {
     text = String(text || '').trim();
-    if (!text || wartet) return;
+    if (!text || wartet || demoGesperrt) return;
+    if (istDemo) demoZaehle();
     wartet = true; sendenBtn.disabled = true;
     schnell.hidden = true;
     addMsg('user', text);
@@ -574,12 +594,15 @@ button,textarea,input{font:inherit; color:inherit;}
         addMsg('bot', e && e.unsicher ? unsicherText() : fehlerText());
       })
       .then(function () {
-        wartet = false; sendenBtn.disabled = false;
+        wartet = false;
+        if (istDemo && demoAnzahl >= DEMO_MAX) { demoSperre(); return; }
+        sendenBtn.disabled = false;
         if ($('fenster').hidden) feld.focus();
       });
   }
 
   addMsg('bot', BEGRUESSUNG);
+  if (istDemo && demoAnzahl >= DEMO_MAX) demoSperre();   // Seite neu geladen, Limit schon erreicht
 
   eingabe.addEventListener('submit', function (e) { e.preventDefault(); sende(feld.value); });
   feld.addEventListener('keydown', function (e) {
