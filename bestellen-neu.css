@@ -98,3 +98,8 @@
   .bs-btns .btn-s{flex:1 1 100%}
   .pp-knopf{flex:1 1 100%;max-width:none}
 }
+
+/* Zusätze (nur Starter) */
+.bs-zus{margin:18px 0 4px;padding:14px 18px 6px;border-radius:16px;border:1px solid rgba(255,255,255,.14)}
+.bs-zus-t{margin:0 0 4px;font-weight:700;font-size:15px}
+.bs-zus-info{margin:14px 0 4px}

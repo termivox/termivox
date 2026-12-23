@@ -23,6 +23,7 @@
     professional: { name: 'Professional', preis: 89 },
     business: { name: 'Business', preis: 149 }
   };
+  var ZUSATZ = { stammkunden: { name: 'Stammkunden-Gedächtnis', preis: 9 }, erinnerung: { name: 'E-Mail-Erinnerung', preis: 5 } };
   var MELDUNG_FEHLER = 'Das hat leider nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie uns.';
   var MELDUNG_AGB = 'Bitte bestätigen Sie die AGB.';
 
@@ -33,6 +34,7 @@
     schritt: 1,
     daten: null,          // getrimmte Angaben aus Schritt 1
     tarif: 'professional',
+    zusaetze: [],         // nur bei Starter: 'stammkunden', 'erinnerung'
     busy: false,
     bestellung: null,     // { schluessel, nummer } der letzten erfolgreich angelegten Bestellung
     offen: null           // { bestellnummer, aboId }, wenn PayPal genehmigt hat, die Meldung an uns aber scheiterte
@@ -90,14 +92,29 @@
   }
 
   /* ===== Schritt 2: Tarif ===== */
+  function gewaehlteZusaetze() { return st.tarif === 'starter' ? st.zusaetze.slice() : []; }
+  function gesamtPreis() {
+    return TARIFE[st.tarif].preis + gewaehlteZusaetze().reduce(function (s, z) { return s + ZUSATZ[z].preis; }, 0);
+  }
   function setTarif(t) {
     if (!TARIFE[t]) return;
     st.tarif = t;
     Array.prototype.forEach.call(document.querySelectorAll('.bs-tarif'), function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-tarif') === t));
     });
-    Array.prototype.forEach.call(document.querySelectorAll('.js-preis'), function (s) { s.textContent = String(TARIFE[t].preis); });
-    $('s-tarif').textContent = TARIFE[t].name + ', ' + TARIFE[t].preis + ' € im Monat';
+    $('bs-zus').hidden = t !== 'starter';
+    $('bs-zus-info').hidden = t === 'starter';
+    var z = gewaehlteZusaetze(), preis = gesamtPreis();
+    Array.prototype.forEach.call(document.querySelectorAll('.js-preis'), function (s) { s.textContent = String(preis); });
+    var text = TARIFE[t].name;
+    if (z.length) text += ' plus ' + z.map(function (k) { return ZUSATZ[k].name; }).join(' und ');
+    $('s-tarif').textContent = text + ', ' + preis + ' € im Monat';
+  }
+  function setZusatz(key, an) {
+    var i = st.zusaetze.indexOf(key);
+    if (an && i < 0) st.zusaetze.push(key);
+    if (!an && i > -1) st.zusaetze.splice(i, 1);
+    setTarif(st.tarif);
   }
 
   /* ===== Schritt 3: Prüfen und bestellen ===== */
@@ -152,7 +169,7 @@
     var d = st.daten;
     return {
       betrieb: d.betrieb, branche: d.branche, ort: d.ort, ansprechperson: d.ansprechperson,
-      email: d.email, telefon: d.telefon, tarif: st.tarif,
+      email: d.email, telefon: d.telefon, tarif: st.tarif, zusaetze: gewaehlteZusaetze(),
       unternehmer: true, datenschutz: true, agb: true,
       website: String($('f-website').value || '').slice(0, 200)
     };
@@ -161,12 +178,12 @@
   /* Bestellung anlegen. Gleiche Angaben nach Abbruch: vorhandene Bestellnummer wiederverwenden (keine Doppelbestellung). */
   function holeBestellnummer() {
     var body = bestellDaten(), schluessel = JSON.stringify(body);
-    if (st.bestellung && st.bestellung.schluessel === schluessel) return Promise.resolve(st.bestellung.nummer);
+    if (st.bestellung && st.bestellung.schluessel === schluessel) return Promise.resolve(st.bestellung);
     return post(URL_BESTELLUNG, body).then(function (d) {
       if (!d || d.success !== true || d.bestellnummer == null || String(d.bestellnummer).trim() === '') throw new Error('antwort');
       var nr = String(d.bestellnummer).trim().slice(0, 64);
-      st.bestellung = { schluessel: schluessel, nummer: nr };
-      return nr;
+      st.bestellung = { schluessel: schluessel, nummer: nr, plan: d.plan && typeof d.plan === 'object' ? d.plan : null };
+      return st.bestellung;
     });
   }
 
@@ -217,8 +234,11 @@
         return actions.resolve();
       },
       createSubscription: function (data, actions) {
-        return holeBestellnummer().then(function (nr) {
-          return actions.subscription.create({ plan_id: PLAN_IDS[st.tarif], custom_id: nr });
+        return holeBestellnummer().then(function (b) {
+          var an = { plan_id: PLAN_IDS[st.tarif], custom_id: b.nummer };
+          /* Mit Zusätzen legt der Server den Preis fest; PayPal bekommt ihn als Überschreibung des Plans. */
+          if (b.plan) an.plan = b.plan;
+          return actions.subscription.create(an);
         });
       },
       onApprove: function (data) {
@@ -271,6 +291,9 @@
     $('weiter-3').addEventListener('click', function () { zeige(3); });
     $('f-agb').addEventListener('change', function () { if ($('f-agb').checked) fehler(''); knopfStatus(); });
     $('pp-label').addEventListener('click', klickLabel);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-zusatz]'), function (c) {
+      c.addEventListener('change', function () { setZusatz(c.getAttribute('data-zusatz'), c.checked); });
+    });
     setTarif(st.tarif);
     knopfStatus();
   }
