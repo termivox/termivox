@@ -276,7 +276,7 @@ button.kpi{cursor:pointer}
         <label class="dfld" for="kd-suche">Kunde suchen</label>
         <input class="inp" id="kd-suche" type="search" placeholder="Name oder Telefonnummer" autocomplete="off" maxlength="60">
       </div>
-      <div class="kd-export"><button class="btn btn-g" type="button" id="kd-export" disabled>Kundenliste als Datei herunterladen (Excel)</button></div>
+      <div class="kd-export" id="kd-export-box" hidden><button class="btn btn-g" type="button" id="kd-export" disabled>Kundenliste als Datei herunterladen (Excel)</button></div>
       <div id="kd-liste" aria-live="polite"></div>
     </section>
     <section class="panel" id="p-rueckrufe" role="tabpanel" aria-labelledby="t-rueckrufe" hidden>
@@ -1025,7 +1025,7 @@ button.kpi{cursor:pointer}
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('tf-fenster').hidden && !TF.busy) tfSchliessen(); });
 
   // ---- Kunden (Stammkunden mit Notiz) ---------------------------------------
-  const KD = { aktiv: false, geladen: false, laden: false, liste: [], fehler: '', suche: '', entwurf: {}, status: {}, busy: {}, offen: {}, zaehler: 0 };
+  const KD = { export: false, aktiv: false, geladen: false, laden: false, liste: [], fehler: '', suche: '', entwurf: {}, status: {}, busy: {}, offen: {}, zaehler: 0 };
   const KD_MAX = 300;
   const KD_FEHLER = 'Die Notiz konnte nicht gespeichert werden. Bitte versuchen Sie es gleich noch einmal.';
   const kdZiffern = (s) => String(s == null ? '' : s).replace(/[^0-9]/g, '');
@@ -1050,6 +1050,7 @@ button.kpi{cursor:pointer}
       const liste = kdPruefeListe(r.data);
       if (!liste) throw new Error('Format Kunden');
       KD.liste = liste; KD.geladen = true; KD.fehler = '';
+      KD.export = !!(r.data && r.data.kundenliste === true);     // Zusatz Kundenliste gebucht (oder Business)
       kdZeichne(false);
     } catch (err) {
       if (err instanceof LoginError) { abmelden(err.message); return; }
@@ -1067,6 +1068,7 @@ button.kpi{cursor:pointer}
     const tippt = !!fokus && fokus.tagName === 'TEXTAREA' && box.contains(fokus);
     if (!erzwingen && (tippt || Object.keys(KD.entwurf).length)) return;
     box.replaceChildren();
+    $('kd-export-box').hidden = !KD.export;
     $('kd-export').disabled = !(KD.geladen && KD.liste.length);
     if (!KD.geladen) { if (KD.fehler) box.appendChild(el('div', 'leer', KD.fehler)); return; }
     if (!KD.liste.length) { box.appendChild(el('div', 'leer', 'Noch keine Stammkunden. Sie erscheinen automatisch, sobald Kunden über den Chat oder das Formular buchen.')); return; }
