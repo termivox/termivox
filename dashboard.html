@@ -155,6 +155,8 @@ button.kpi{cursor:pointer}
 
 /* Kunden */
 .kd-suche{margin:18px 0 8px}
+.kd-export{margin:0 0 14px}
+.kd-export .btn{width:100%}
 .kd-karte{border-radius:18px;padding:16px;margin-bottom:12px}
 .kd-kopf strong{display:block;font-size:19px;overflow-wrap:anywhere}
 .kd-kopf .rr-tel{margin-top:0}
@@ -274,6 +276,7 @@ button.kpi{cursor:pointer}
         <label class="dfld" for="kd-suche">Kunde suchen</label>
         <input class="inp" id="kd-suche" type="search" placeholder="Name oder Telefonnummer" autocomplete="off" maxlength="60">
       </div>
+      <div class="kd-export"><button class="btn btn-g" type="button" id="kd-export" disabled>Kundenliste als Datei herunterladen (Excel)</button></div>
       <div id="kd-liste" aria-live="polite"></div>
     </section>
     <section class="panel" id="p-rueckrufe" role="tabpanel" aria-labelledby="t-rueckrufe" hidden>
@@ -1064,6 +1067,7 @@ button.kpi{cursor:pointer}
     const tippt = !!fokus && fokus.tagName === 'TEXTAREA' && box.contains(fokus);
     if (!erzwingen && (tippt || Object.keys(KD.entwurf).length)) return;
     box.replaceChildren();
+    $('kd-export').disabled = !(KD.geladen && KD.liste.length);
     if (!KD.geladen) { if (KD.fehler) box.appendChild(el('div', 'leer', KD.fehler)); return; }
     if (!KD.liste.length) { box.appendChild(el('div', 'leer', 'Noch keine Stammkunden. Sie erscheinen automatisch, sobald Kunden über den Chat oder das Formular buchen.')); return; }
     const q = KD.suche.trim().toLowerCase();
@@ -1077,6 +1081,29 @@ button.kpi{cursor:pointer}
     });
     if (!treffer.length) { box.appendChild(el('div', 'leer', 'Keine Kunden gefunden.')); return; }
     treffer.forEach((k) => box.appendChild(kdKarte(k)));
+  }
+
+  // Kundenliste als Datei (CSV, öffnet sich in Excel): kommt aus der bereits geladenen Liste, nichts wird zusätzlich vom Server geholt.
+  // Trennzeichen Semikolon und UTF-8-Kennung, damit Excel in Deutschland Umlaute und Spalten richtig zeigt.
+  function kdCsvZelle(v) {
+    let t = String(v == null ? '' : v).replace(/\r?\n|\r/g, ' ').trim();
+    if (/^[=+\-@]/.test(t) && !/^\+?[0-9][0-9 ]*$/.test(t)) t = "'" + t;   // keine Formeln aus Kundentexten
+    return '"' + t.replace(/"/g, '""') + '"';
+  }
+
+  function kdExport() {
+    if (!KD.geladen || !KD.liste.length) return;
+    const kopf = ['Name', 'Telefon', 'Anzahl Termine', 'Letzter Termin', 'Letzte Leistung', 'Lieblings-Mitarbeiter', 'Notiz', 'Terminverlauf'];
+    const zeilen = KD.liste.map((k) => [
+      k.name, k.telefon, k.anzahl_termine, kdDatum(k.zuletzt), k.letzte_leistung, k.lieblings_mitarbeiter, k.notiz,
+      kdTermine(k).map(kdTerminText).join(' | ')
+    ]);
+    const text = '\uFEFF' + [kopf].concat(zeilen).map((z) => z.map(kdCsvZelle).join(';')).join('\r\n') + '\r\n';
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = 'kundenliste-' + fKey.format(new Date()) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
 
   const KD_TAGE = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
@@ -1311,6 +1338,7 @@ button.kpi{cursor:pointer}
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('kd-lo-fenster').hidden) kdLoeschenZu(); });
 
   $('t-kunden').addEventListener('click', () => waehleTab('kunden'));
+  $('kd-export').addEventListener('click', kdExport);
   $('kd-suche').addEventListener('input', () => { KD.suche = $('kd-suche').value; kdZeichne(true); });
 
   // ---- Bedienung ------------------------------------------------------------
