@@ -96,6 +96,7 @@ button.kpi{cursor:pointer}
 .dtab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .cnt{min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:var(--mint);color:#04241B;font-size:14px;font-weight:700;display:inline-grid;place-items:center}
 .panel{padding-bottom:110px}
+#bd-bereiche{scroll-margin-top:96px}
 
 /* Listen */
 .day{margin:26px 0 10px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:20px;font-weight:700;letter-spacing:-.02em}
@@ -259,7 +260,7 @@ button.kpi{cursor:pointer}
     <h2 class="bd-h" id="bd-mo-h" hidden>Die letzten Monate</h2>
     <section class="bd-card glass" id="bd-mo" aria-label="Bot-Verlauf der letzten Monate" hidden></section>
 
-    <h2 class="bd-h">Termine und Rückrufe</h2>
+    <h2 class="bd-h" id="bd-bereiche">Termine und Rückrufe</h2>
     <div class="dtabs" role="tablist" aria-label="Bereiche" id="tabs-top">
       <button class="dtab" role="tab" id="t-termine" aria-controls="p-termine" aria-selected="true" type="button">Termine</button>
       <button class="dtab" role="tab" id="t-kunden" aria-controls="p-kunden" aria-selected="false" type="button">Kunden</button>
@@ -1339,12 +1340,12 @@ button.kpi{cursor:pointer}
   $('kd-lo-ja').addEventListener('click', kdLoeschen);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('kd-lo-fenster').hidden) kdLoeschenZu(); });
 
-  $('t-kunden').addEventListener('click', () => waehleTab('kunden'));
+  $('t-kunden').addEventListener('click', () => waehleTab('kunden', true));
   $('kd-export').addEventListener('click', kdExport);
   $('kd-suche').addEventListener('input', () => { KD.suche = $('kd-suche').value; kdZeichne(true); });
 
   // ---- Bedienung ------------------------------------------------------------
-  function waehleTab(name) {
+  function waehleTab(name, zurListe) {
     $('tf-neu').hidden = name !== 'termine';
     $('p-rueckrufe').hidden = name !== 'rueckrufe';
     $('p-termine').hidden = name !== 'termine';
@@ -1355,11 +1356,11 @@ button.kpi{cursor:pointer}
     $('t-rueckrufe').setAttribute('aria-selected', String(name === 'rueckrufe'));
     $('t-termine').setAttribute('aria-selected', String(name === 'termine'));
     document.querySelectorAll('#tabs-dock .dtab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t === name)));
-    window.scrollTo({ top: 0 });
+    if (zurListe) $('bd-bereiche').scrollIntoView({ block: 'start' }); else window.scrollTo({ top: 0 });   // beim Tippen auf einen Reiter zur Liste springen
   }
-  $('t-rueckrufe').addEventListener('click', () => waehleTab('rueckrufe'));
-  $('t-termine').addEventListener('click', () => waehleTab('termine'));
-  document.querySelectorAll('#tabs-dock .dtab').forEach((b) => b.addEventListener('click', () => waehleTab(b.dataset.t)));
+  $('t-rueckrufe').addEventListener('click', () => waehleTab('rueckrufe', true));
+  $('t-termine').addEventListener('click', () => waehleTab('termine', true));
+  document.querySelectorAll('#tabs-dock .dtab').forEach((b) => b.addEventListener('click', () => waehleTab(b.dataset.t, true)));
 
   function setzeFilter(f) {
     state.filter = f;
@@ -1367,7 +1368,7 @@ button.kpi{cursor:pointer}
     renderRueckrufe();
   }
   document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => setzeFilter(b.dataset.f)));
-  $('k-rr-btn').addEventListener('click', () => { setzeFilter('offen'); waehleTab('rueckrufe'); });
+  $('k-rr-btn').addEventListener('click', () => { setzeFilter('offen'); waehleTab('rueckrufe', true); });
 
   $('reload').addEventListener('click', () => lade());
   $('logout').addEventListener('click', () => abmelden(''));
