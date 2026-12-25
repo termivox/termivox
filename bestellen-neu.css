@@ -30,6 +30,7 @@
 .bs-step select:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px rgba(77,163,255,.35)}
 .ta-f input[aria-invalid=true],.bs-step select[aria-invalid=true]{border-color:#FF8F8F}
 .bs-cb{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;color:var(--mut2);cursor:pointer;min-height:44px;padding:11px 0;margin:-5px 0}
+.bs-cb[hidden]{display:none}
 .bs-cb input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--acc);cursor:pointer}
 .bs-err{margin:0;color:#FFB4B4;font-size:15px;line-height:1.5}
 .bs-err:empty{display:none}

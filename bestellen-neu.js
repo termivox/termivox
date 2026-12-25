@@ -23,7 +23,14 @@
     professional: { name: 'Professional', preis: 89 },
     business: { name: 'Business', preis: 149 }
   };
-  var ZUSATZ = { stammkunden: { name: 'Stammkunden-Gedächtnis', preis: 9 }, erinnerung: { name: 'E-Mail-Erinnerung', preis: 5 } };
+  // fuer = Tarife, bei denen der Zusatz dazugebucht werden kann (in den anderen ist er schon enthalten oder nicht buchbar)
+  var ZUSATZ = {
+    stammkunden: { name: 'Stammkunden-Gedächtnis', preis: 9, fuer: ['starter'] },
+    erinnerung: { name: 'E-Mail-Erinnerung', preis: 5, fuer: ['starter'] },
+    tageszusammenfassung: { name: 'Tageszusammenfassung am Morgen', preis: 4, fuer: ['starter', 'professional'] },
+    kundenliste: { name: 'Kundenliste als Datei', preis: 4, fuer: ['starter', 'professional'] }
+  };
+  var ZUSATZ_REIHE = ['stammkunden', 'erinnerung', 'tageszusammenfassung', 'kundenliste'];
   var MELDUNG_FEHLER = 'Das hat leider nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie uns.';
   var MELDUNG_AGB = 'Bitte bestätigen Sie die AGB.';
 
@@ -34,7 +41,7 @@
     schritt: 1,
     daten: null,          // getrimmte Angaben aus Schritt 1
     tarif: 'professional',
-    zusaetze: [],         // nur bei Starter: 'stammkunden', 'erinnerung'
+    zusaetze: [],         // gewählte Zusätze (je nach Tarif buchbar, siehe ZUSATZ)
     busy: false,
     bestellung: null,     // { schluessel, nummer } der letzten erfolgreich angelegten Bestellung
     offen: null           // { bestellnummer, aboId }, wenn PayPal genehmigt hat, die Meldung an uns aber scheiterte
@@ -92,22 +99,38 @@
   }
 
   /* ===== Schritt 2: Tarif ===== */
-  function gewaehlteZusaetze() { return st.tarif === 'starter' ? st.zusaetze.slice() : []; }
+  // Gewählte Zusätze, die im aktuellen Tarif buchbar sind. Die Kundenliste braucht das Stammkunden-Gedächtnis: bei Starter wird es mitgebucht.
+  function gewaehlteZusaetze() {
+    var z = st.zusaetze.filter(function (k) { return ZUSATZ[k] && ZUSATZ[k].fuer.indexOf(st.tarif) > -1; });
+    if (st.tarif === 'starter' && z.indexOf('kundenliste') > -1 && z.indexOf('stammkunden') < 0) z.push('stammkunden');
+    return ZUSATZ_REIHE.filter(function (k) { return z.indexOf(k) > -1; });
+  }
   function gesamtPreis() {
     return TARIFE[st.tarif].preis + gewaehlteZusaetze().reduce(function (s, z) { return s + ZUSATZ[z].preis; }, 0);
   }
+  function aufzaehlung(l) { return l.length > 1 ? l.slice(0, -1).join(', ') + ' und ' + l[l.length - 1] : l.join(''); }
   function setTarif(t) {
     if (!TARIFE[t]) return;
     st.tarif = t;
     Array.prototype.forEach.call(document.querySelectorAll('.bs-tarif'), function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-tarif') === t));
     });
-    $('bs-zus').hidden = t !== 'starter';
+    var buchbar = ZUSATZ_REIHE.filter(function (k) { return ZUSATZ[k].fuer.indexOf(t) > -1; });
+    $('bs-zus').hidden = !buchbar.length;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-zusatz-zeile]'), function (l) {
+      l.hidden = buchbar.indexOf(l.getAttribute('data-zusatz-zeile')) < 0;
+    });
     $('bs-zus-info').hidden = t === 'starter';
+    $('bs-zus-info').textContent = t === 'business'
+      ? 'In diesem Tarif sind alle Zusätze enthalten: Stammkunden-Gedächtnis, E-Mail-Erinnerung mit Terminbestätigung, Tageszusammenfassung am Morgen und Kundenliste als Datei.'
+      : 'In diesem Tarif sind Stammkunden-Gedächtnis und E-Mail-Erinnerung mit Terminbestätigung enthalten.';
+    // Kundenliste (Starter) schaltet das Stammkunden-Gedächtnis mit ein
+    var stamm = $('z-stammkunden'), liste = st.tarif === 'starter' && st.zusaetze.indexOf('kundenliste') > -1;
+    if (stamm) { stamm.disabled = liste; if (liste) stamm.checked = true; else stamm.checked = st.zusaetze.indexOf('stammkunden') > -1; }
     var z = gewaehlteZusaetze(), preis = gesamtPreis();
     Array.prototype.forEach.call(document.querySelectorAll('.js-preis'), function (s) { s.textContent = String(preis); });
     var text = TARIFE[t].name;
-    if (z.length) text += ' plus ' + z.map(function (k) { return ZUSATZ[k].name; }).join(' und ');
+    if (z.length) text += ' plus ' + aufzaehlung(z.map(function (k) { return ZUSATZ[k].name; }));
     $('s-tarif').textContent = text + ', ' + preis + ' € im Monat';
   }
   function setZusatz(key, an) {
