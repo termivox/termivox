@@ -207,7 +207,7 @@
     return post(URL_BESTELLUNG, body).then(function (d) {
       if (!d || d.success !== true || d.bestellnummer == null || String(d.bestellnummer).trim() === '') throw new Error('antwort');
       var nr = String(d.bestellnummer).trim().slice(0, 64);
-      st.bestellung = { schluessel: schluessel, nummer: nr, plan: d.plan && typeof d.plan === 'object' ? d.plan : null };
+      st.bestellung = { schluessel: schluessel, nummer: nr, plan: d.plan && typeof d.plan === 'object' ? d.plan : null, aboId: d.abo_id ? String(d.abo_id).trim().slice(0, 64) : '' };
       return st.bestellung;
     });
   }
@@ -260,6 +260,8 @@
       },
       createSubscription: function (data, actions) {
         return holeBestellnummer().then(function (b) {
+          /* Mit Zusätzen legt der Server das Abo selbst an (PayPal erlaubt die Preisänderung nicht im Browser); hier wird es nur genehmigt. */
+          if (b.aboId) return b.aboId;
           var an = { plan_id: PLAN_IDS[st.tarif], custom_id: b.nummer };
           /* Mit Zusätzen legt der Server den Preis fest; PayPal bekommt ihn als Überschreibung des Plans. */
           if (b.plan) an.plan = b.plan;
