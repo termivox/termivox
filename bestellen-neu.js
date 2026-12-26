@@ -28,9 +28,11 @@
     stammkunden: { name: 'Stammkunden-Gedächtnis', preis: 9, fuer: ['starter'] },
     erinnerung: { name: 'E-Mail-Erinnerung', preis: 5, fuer: ['starter'] },
     tageszusammenfassung: { name: 'Tageszusammenfassung am Morgen', preis: 4, fuer: ['starter', 'professional'] },
-    kundenliste: { name: 'Kundenliste als Datei', preis: 4, fuer: ['starter', 'professional'] }
+    kundenliste: { name: 'Kundenliste als Datei', preis: 4, fuer: ['starter', 'professional'] },
+    warteliste: { name: 'Warteliste per E-Mail', preis: 8, fuer: ['starter', 'professional'] },
+    bewertung: { name: 'Bewertungs-Mail nach dem Termin', preis: 4, fuer: ['starter', 'professional'] }
   };
-  var ZUSATZ_REIHE = ['stammkunden', 'erinnerung', 'tageszusammenfassung', 'kundenliste'];
+  var ZUSATZ_REIHE = ['stammkunden', 'erinnerung', 'tageszusammenfassung', 'kundenliste', 'warteliste', 'bewertung'];
   var MELDUNG_FEHLER = 'Das hat leider nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie uns.';
   var MELDUNG_AGB = 'Bitte bestätigen Sie die AGB.';
 
@@ -122,7 +124,7 @@
     });
     $('bs-zus-info').hidden = t === 'starter';
     $('bs-zus-info').textContent = t === 'business'
-      ? 'In diesem Tarif sind alle Zusätze enthalten: Stammkunden-Gedächtnis, E-Mail-Erinnerung mit Terminbestätigung, Tageszusammenfassung am Morgen und Kundenliste als Datei.'
+      ? 'In diesem Tarif sind alle Zusätze enthalten: Stammkunden-Gedächtnis, E-Mail-Erinnerung mit Terminbestätigung, Tageszusammenfassung am Morgen, Kundenliste als Datei, Warteliste per E-Mail und Bewertungs-Mail nach dem Termin.'
       : 'In diesem Tarif sind Stammkunden-Gedächtnis und E-Mail-Erinnerung mit Terminbestätigung enthalten.';
     // Kundenliste (Starter) schaltet das Stammkunden-Gedächtnis mit ein
     var stamm = $('z-stammkunden'), liste = st.tarif === 'starter' && st.zusaetze.indexOf('kundenliste') > -1;
