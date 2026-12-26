@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060913">
+<title>Kalender (Vorschau) – Termivox</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="manifest-kalender.webmanifest">
+<style>
+:root{--bg:#060913;--card:#0D1325;--line:rgba(255,255,255,.12);--acc:#4DA3FF;--acc-d:#1C5FA8;--tx:#EAF0FF;--mut:#9FB0D0;--mint:#7FD6A8;--bad:#FF8F85;--gold:#F5CE8A}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit}
+.app{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.hint{background:rgba(77,163,255,.14);border-bottom:1px solid var(--line);color:#CFE4FF;font-size:13px;padding:8px 16px;text-align:center}
+header{position:sticky;top:0;z-index:10;background:rgba(6,9,19,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px 16px 10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-family:Montserrat,Inter,system-ui,sans-serif;font-size:20px;margin:0;letter-spacing:-.02em}
+.sub{color:var(--mut);font-size:13px;margin-top:2px}
+.nav{display:flex;gap:8px}
+.ib{min-height:44px;min-width:44px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer;font-weight:600;padding:0 14px}
+.ib:active{background:rgba(255,255,255,.12)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.dc{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:14px;padding:8px 0;text-align:center;cursor:pointer;min-height:58px}
+.dc small{display:block;color:var(--mut);font-size:11px}
+.dc b{display:block;font-size:17px;margin-top:2px}
+.dc i{display:block;width:6px;height:6px;border-radius:50%;margin:5px auto 0;background:transparent}
+.dc.has i{background:var(--acc)}
+.dc.sel{background:var(--acc);border-color:var(--acc);color:#06101F}
+.dc.sel small{color:#06101F}.dc.sel.has i{background:#06101F}
+.day{position:relative;margin:14px 16px 0;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+.hr{position:absolute;left:0;right:0;border-top:1px solid rgba(255,255,255,.07);font-size:11px;color:var(--mut);padding-left:8px}
+.ev{position:absolute;left:54px;right:8px;border-radius:12px;padding:6px 10px;overflow:hidden;cursor:pointer;border:1px solid transparent;text-align:left;font-size:13px;line-height:1.25}
+.ev b{display:block;font-size:14px}
+.ev.t{background:rgba(77,163,255,.2);border-color:rgba(77,163,255,.55)}
+.ev.g{background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 8px,rgba(255,255,255,.12) 8px 16px);border-color:var(--line);color:var(--mut)}
+.now{position:absolute;left:46px;right:0;border-top:2px solid var(--bad);z-index:2}
+.empty{color:var(--mut);text-align:center;padding:10px 24px 0;font-size:14px}
+.fab{position:fixed;right:max(16px,calc(50% - 264px));bottom:calc(20px + env(safe-area-inset-bottom));min-height:56px;padding:0 24px;border-radius:16px;border:0;background:var(--acc);color:#06101F;font-weight:700;font-size:16px;box-shadow:0 5px 0 var(--acc-d),0 14px 30px rgba(77,163,255,.35);cursor:pointer;z-index:12}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:20}
+.sheet-bg.on{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));max-height:88dvh;overflow:auto}
+.sheet h2{font-family:Montserrat,Inter,sans-serif;font-size:20px;margin:0 0 4px}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:3px 10px;border:1px solid var(--line);color:var(--mut);margin:4px 6px 10px 0}
+.tag.t{color:#CFE4FF;border-color:rgba(77,163,255,.6)}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+input,select{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:var(--tx);font:inherit;font-size:16px;padding:0 12px}
+select option{color:#000}
+.btns{display:grid;gap:10px;margin-top:16px}
+.b{min-height:52px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-weight:600;font-size:16px;cursor:pointer}
+.b.p{background:var(--acc);border-color:var(--acc);color:#06101F;box-shadow:0 4px 0 var(--acc-d)}
+.b.d{color:var(--bad);border-color:rgba(255,143,133,.5)}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.slot{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer;font-weight:600}
+.slot.on{background:var(--acc);color:#06101F;border-color:var(--acc)}
+.msg{min-height:1.3em;color:var(--bad);font-size:14px;margin-top:8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:#11203D;border:1px solid var(--acc);padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;display:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hint">Vorschau mit Beispieldaten. Noch nicht mit Termivox verbunden, nichts wird gespeichert.</div>
+  <header>
+    <div class="row">
+      <div><h1>Salon Beispiel</h1><div class="sub" id="titel"></div></div>
+      <div class="nav"><button class="ib" id="heute" type="button">Heute</button><button class="ib" id="zur" type="button" aria-label="Vorheriger Tag">‹</button><button class="ib" id="vor" type="button" aria-label="Nächster Tag">›</button></div>
+    </div>
+    <div class="week" id="woche"></div>
+  </header>
+  <div class="day" id="tag"></div>
+  <div class="empty" id="leer"></div>
+  <button class="fab" id="neu" type="button">+ Termin</button>
+</div>
+<div class="sheet-bg" id="bg"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+'use strict';
+var START=8,ENDE=19,PX=64;              // Anzeige 8 bis 19 Uhr, 64 Pixel je Stunde
+var LEIST={'Haarschnitt':30,'Färben':90,'Bart':20,'Waschen und Föhnen':40};
+var WT=['So','Mo','Di','Mi','Do','Fr','Sa'],MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+function d0(d){var x=new Date(d);x.setHours(0,0,0,0);return x}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function min(s){var p=s.split(':');return +p[0]*60+ +p[1]}
+function hm(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+var heute=d0(new Date()),sel=d0(new Date()),n=0;
+function tag(off){var d=new Date(heute);d.setDate(d.getDate()+off);return iso(d)}
+// Beispieldaten: quelle t = über Termivox gebucht, g = aus dem Google-Kalender des Betriebs übernommen (blockiert)
+var ev=[
+ {id:++n,tag:tag(0),von:'09:00',dauer:30,name:'Anna K.',leist:'Haarschnitt',q:'t',tel:'+49 170 0000001'},
+ {id:++n,tag:tag(0),von:'10:00',dauer:90,name:'Murat S.',leist:'Färben',q:'t',tel:'+49 170 0000002'},
+ {id:++n,tag:tag(0),von:'12:00',dauer:60,name:'Mittagspause',leist:'',q:'g'},
+ {id:++n,tag:tag(0),von:'14:30',dauer:20,name:'Jonas W.',leist:'Bart',q:'t',tel:'+49 170 0000003'},
+ {id:++n,tag:tag(1),von:'09:30',dauer:40,name:'Lea M.',leist:'Waschen und Föhnen',q:'t',tel:'+49 170 0000004'},
+ {id:++n,tag:tag(1),von:'13:00',dauer:180,name:'Fortbildung (Google-Kalender)',leist:'',q:'g'},
+ {id:++n,tag:tag(3),von:'11:00',dauer:30,name:'Paul R.',leist:'Haarschnitt',q:'t',tel:'+49 170 0000005'}
+];
+var $=function(i){return document.getElementById(i)};
+function belegt(dayIso,von,dauer,ausser){var a=min(von),b=a+dauer;return ev.some(function(e){if(e.tag!==dayIso||e.id===ausser)return false;var c=min(e.von),d=c+e.dauer;return a<d&&c<b})}
+function frei(dayIso,dauer,ausser){var out=[];for(var m=START*60;m+dauer<=ENDE*60;m+=15){if(!belegt(dayIso,hm(m),dauer,ausser))out.push(hm(m))}return out}
+function toast(t){var x=$('toast');x.textContent=t;x.style.display='block';setTimeout(function(){x.style.display='none'},2400)}
+function render(){
+ $('titel').textContent=WT[sel.getDay()]+', '+sel.getDate()+'. '+MON[sel.getMonth()]+' '+sel.getFullYear();
+ var mo=new Date(sel);mo.setDate(sel.getDate()-((sel.getDay()+6)%7));var w='';
+ for(var i=0;i<7;i++){var d=new Date(mo);d.setDate(mo.getDate()+i);var k=iso(d);var has=ev.some(function(e){return e.tag===k&&e.q==='t'});
+  w+='<button class="dc'+(k===iso(sel)?' sel':'')+(has?' has':'')+'" data-d="'+k+'" type="button"><small>'+WT[d.getDay()]+'</small><b>'+d.getDate()+'</b><i></i></button>'}
+ $('woche').innerHTML=w;
+ var h='<div style="height:'+(PX*(ENDE-START)+8)+'px"></div>';
+ for(var s=START;s<=ENDE;s++)h+='<div class="hr" style="top:'+((s-START)*PX+4)+'px">'+String(s).padStart(2,'0')+':00</div>';
+ var k2=iso(sel);var liste=ev.filter(function(e){return e.tag===k2});
+ liste.forEach(function(e){var top=(min(e.von)-START*60)/60*PX+4,hh=Math.max(e.dauer/60*PX-3,26);
+  h+='<button class="ev '+e.q+'" data-id="'+e.id+'" style="top:'+top+'px;height:'+hh+'px" type="button"><b>'+esc(e.name)+'</b>'+(e.q==='t'?esc(e.leist)+' · '+e.von+'–'+hm(min(e.von)+e.dauer):'blockiert · '+e.von+'–'+hm(min(e.von)+e.dauer))+'</button>'});
+ if(k2===iso(heute)){var j=new Date(),m=j.getHours()*60+j.getMinutes();if(m>=START*60&&m<=ENDE*60)h+='<div class="now" style="top:'+((m-START*60)/60*PX+4)+'px"></div>'}
+ $('tag').innerHTML=h;
+ $('leer').textContent=liste.length?'':'Für diesen Tag sind keine Termine eingetragen.';
+}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function auf(html){$('sheet').innerHTML=html;$('bg').classList.add('on')}
+function zu(){$('bg').classList.remove('on')}
+function detail(id){
+ var e=ev.filter(function(x){return x.id===id})[0];if(!e)return;
+ if(e.q==='g'){auf('<h2>'+esc(e.name)+'</h2><span class="tag">Aus Ihrem Google-Kalender</span><p style="color:var(--mut);margin:4px 0">Diese Zeit ist belegt. Der Chat bietet sie Kunden nicht an. Ändern Sie den Eintrag in Ihrem Google-Kalender, Termivox übernimmt es automatisch.</p><div class="btns"><button class="b" data-a="zu" type="button">Schließen</button></div>');return}
+ auf('<h2>'+esc(e.name)+'</h2><span class="tag t">Über Termivox gebucht</span><div style="color:var(--mut);line-height:1.6">'+esc(e.leist)+'<br>'+e.tag.split('-').reverse().join('.')+', '+e.von+' bis '+hm(min(e.von)+e.dauer)+' Uhr<br>'+esc(e.tel||'')+'</div><div class="btns"><button class="b p" data-a="versch" data-id="'+id+'" type="button">Verschieben</button><button class="b d" data-a="storno" data-id="'+id+'" type="button">Stornieren</button><button class="b" data-a="zu" type="button">Schließen</button></div>');
+}
+function verschieben(id){
+ var e=ev.filter(function(x){return x.id===id})[0];
+ auf('<h2>Termin verschieben</h2><div class="sub">'+esc(e.name)+' · '+esc(e.leist)+' ('+e.dauer+' Min.)</div><label for="vd">Neuer Tag</label><input id="vd" type="date" value="'+e.tag+'"><label>Freie Zeiten</label><div class="slots" id="vs"></div><div class="msg" id="vm"></div><div class="btns"><button class="b p" id="vok" type="button">Verschieben</button><button class="b" data-a="zu" type="button">Abbrechen</button></div>');
+ var gew=null;
+ function zeig(){var f=frei($('vd').value,e.dauer,e.id);gew=null;$('vs').innerHTML=f.length?f.map(function(s){return '<button class="slot" data-s="'+s+'" type="button">'+s+'</button>'}).join(''):'<span style="color:var(--mut)">An diesem Tag ist nichts frei.</span>'}
+ $('vd').onchange=zeig;zeig();
+ $('vs').onclick=function(ev2){var b=ev2.target.closest('.slot');if(!b)return;gew=b.dataset.s;[].forEach.call($('vs').children,function(c){c.classList.toggle('on',c===b)})};
+ $('vok').onclick=function(){if(!gew){$('vm').textContent='Bitte eine freie Zeit wählen.';return}
+  if(belegt($('vd').value,gew,e.dauer,e.id)){$('vm').textContent='Diese Zeit ist inzwischen belegt.';return}
+  e.tag=$('vd').value;e.von=gew;sel=d0(new Date(e.tag+'T00:00'));zu();render();toast('Termin verschoben (Vorschau)')};
+}
+function neu(){
+ auf('<h2>Neuer Termin</h2><label for="nn">Name</label><input id="nn" type="text" placeholder="Name der Kundin oder des Kunden"><label for="nl">Leistung</label><select id="nl">'+Object.keys(LEIST).map(function(k){return '<option>'+k+'</option>'}).join('')+'</select><label for="nd">Tag</label><input id="nd" type="date" value="'+iso(sel)+'"><label>Freie Zeiten</label><div class="slots" id="ns"></div><div class="msg" id="nm"></div><div class="btns"><button class="b p" id="nok" type="button">Termin eintragen</button><button class="b" data-a="zu" type="button">Abbrechen</button></div>');
+ var gew=null;
+ function zeig(){var f=frei($('nd').value,LEIST[$('nl').value]);gew=null;$('ns').innerHTML=f.length?f.map(function(s){return '<button class="slot" data-s="'+s+'" type="button">'+s+'</button>'}).join(''):'<span style="color:var(--mut)">An diesem Tag ist nichts frei.</span>'}
+ $('nd').onchange=zeig;$('nl').onchange=zeig;zeig();
+ $('ns').onclick=function(ev2){var b=ev2.target.closest('.slot');if(!b)return;gew=b.dataset.s;[].forEach.call($('ns').children,function(c){c.classList.toggle('on',c===b)})};
+ $('nok').onclick=function(){var nm=$('nn').value.trim();if(!nm){$('nm').textContent='Bitte einen Namen eintragen.';return}
+  if(!gew){$('nm').textContent='Bitte eine freie Zeit wählen.';return}
+  var du=LEIST[$('nl').value];if(belegt($('nd').value,gew,du)){$('nm').textContent='Diese Zeit ist inzwischen belegt.';return}
+  ev.push({id:++n,tag:$('nd').value,von:gew,dauer:du,name:nm,leist:$('nl').value,q:'t'});sel=d0(new Date($('nd').value+'T00:00'));zu();render();toast('Termin eingetragen (Vorschau)')};
+}
+$('woche').onclick=function(e){var b=e.target.closest('.dc');if(!b)return;sel=d0(new Date(b.dataset.d+'T00:00'));render()};
+$('tag').onclick=function(e){var b=e.target.closest('.ev');if(b)detail(+b.dataset.id)};
+$('heute').onclick=function(){sel=d0(new Date());render()};
+$('zur').onclick=function(){sel.setDate(sel.getDate()-1);render()};
+$('vor').onclick=function(){sel.setDate(sel.getDate()+1);render()};
+$('neu').onclick=neu;
+$('bg').onclick=function(e){var a=e.target.closest('[data-a]');if(e.target===$('bg')){zu();return}
+ if(!a)return;var id=+a.dataset.id;
+ if(a.dataset.a==='zu')zu();
+ else if(a.dataset.a==='versch')verschieben(id);
+ else if(a.dataset.a==='storno'){auf('<h2>Termin stornieren?</h2><p style="color:var(--mut)">Der Termin wird gelöscht und die Zeit wird wieder frei.</p><div class="btns"><button class="b d" data-a="storno-ja" data-id="'+id+'" type="button">Ja, stornieren</button><button class="b" data-a="zu" type="button">Nein, behalten</button></div>')}
+ else if(a.dataset.a==='storno-ja'){ev=ev.filter(function(x){return x.id!==id});zu();render();toast('Termin storniert (Vorschau)')}};
+render();
+})();
+</script>
+</body>
+</html>
