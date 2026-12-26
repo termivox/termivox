@@ -126,6 +126,15 @@
       <p class="note">Bei nur einem Standort einfach "Hauptstandort" eintragen oder leer lassen. Für weitere Standorte füllen Sie dieses Formular einfach noch einmal aus.</p>
     </div>
 
+    <div class="glass an-card" id="bewertungSection">
+      <h2>Google-Bewertungslink (nur mit Zusatz Bewertungs-Mail)</h2>
+      <div class="card-sub">Haben Sie die Bewertungs-Mail nach dem Termin gebucht (oder Business), tragen Sie hier den Link zu Ihrer Google-Bewertung ein. Sonst bitte leer lassen.</div>
+      <div class="field">
+        <label>Link zur Google-Bewertung</label>
+        <input type="url" id="bewertungslink" maxlength="300" placeholder="https://g.page/r/...">
+      </div>
+    </div>
+
     <div class="glass an-card" id="standardKalenderSection" style="display:none;">
       <h2>Ihr Google-Kalender</h2>
       <div class="calendar-hint">
@@ -566,6 +575,8 @@
     salon.calendar_erstellen = !kalenderId;
     const standort = tarif === 'business' ? (document.getElementById('standortId').value.trim() || 'Hauptstandort') : '';
     if (standort) salon.standort_id = standort;
+    const bewLink = document.getElementById('bewertungslink').value.trim();
+    if (/^https:\/\//.test(bewLink)) salon.bewertungslink = bewLink;
     tage.forEach(tag => {
       const geschlossen = document.getElementById(tag.key + '_geschlossen').checked;
       salon[tag.key + '_von'] = geschlossen ? '' : document.getElementById(tag.key + '_von').value;
