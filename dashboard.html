@@ -320,6 +320,7 @@ button.kpi{cursor:pointer}
         <div id="tf-felder" hidden>
           <div class="tf-feld"><label class="dfld" for="tf-name">Name</label><input class="inp" id="tf-name" type="text" autocomplete="off" maxlength="100" required></div>
           <div class="tf-feld"><label class="dfld" for="tf-tel">Telefon</label><input class="inp" id="tf-tel" type="tel" inputmode="tel" autocomplete="off" maxlength="30" required></div>
+          <div class="tf-feld"><label class="dfld" for="tf-mail">E-Mail (freiwillig, für Terminänderungen)</label><input class="inp" id="tf-mail" type="email" inputmode="email" autocomplete="off" maxlength="120"></div>
           <div class="tf-feld"><label class="dfld" for="tf-leistung">Dienstleistung</label><select class="inp" id="tf-leistung" required></select></div>
           <div class="tf-feld" id="tf-ma-feld" hidden><label class="dfld" for="tf-ma">Mitarbeiter</label><select class="inp" id="tf-ma"></select></div>
           <div class="tf-zeile">
@@ -1036,7 +1037,7 @@ button.kpi{cursor:pointer}
   async function tfOeffnen() {
     TF.body = null; TF.maPflicht = false;
     $('tf-msg').textContent = '';
-    ['tf-name', 'tf-tel', 'tf-datum', 'tf-uhr'].forEach((id) => { $(id).value = ''; });
+    ['tf-name', 'tf-tel', 'tf-mail', 'tf-datum', 'tf-uhr'].forEach((id) => { $(id).value = ''; });
     tfAnsicht(false);
     tfAnzeige('tf-felder', false);
     tfAnzeige('tf-lade', true);
@@ -1072,7 +1073,7 @@ button.kpi{cursor:pointer}
     document.body.style.overflow = '';
     TF.body = null;
     state.tfOptionen = null;
-    ['tf-name', 'tf-tel', 'tf-datum', 'tf-uhr'].forEach((id) => { $(id).value = ''; });
+    ['tf-name', 'tf-tel', 'tf-mail', 'tf-datum', 'tf-uhr'].forEach((id) => { $(id).value = ''; });
     $('tf-msg').textContent = '';
     TF.busy = false;
   }
@@ -1083,6 +1084,7 @@ button.kpi{cursor:pointer}
     msg.textContent = '';
     const name = $('tf-name').value.trim();
     const tel = $('tf-tel').value.trim();
+    const mail = $('tf-mail').value.trim();
     const o = state.tfOptionen;
     if (!o) return;
     const li = $('tf-leistung').value;
@@ -1098,13 +1100,14 @@ button.kpi{cursor:pointer}
     let fokus = null;
     if (!name) { fehler = 'Bitte geben Sie den Namen ein.'; fokus = 'tf-name'; }
     else if (!/^[0-9+ ()\/-]{1,30}$/.test(tel) || stellen < 6) { fehler = 'Bitte geben Sie eine gültige Telefonnummer ein (mindestens 6 Ziffern).'; fokus = 'tf-tel'; }
+    else if (mail && !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(mail)) { fehler = 'Bitte geben Sie eine gültige E-Mail-Adresse ein oder lassen Sie das Feld leer.'; fokus = 'tf-mail'; }
     else if (!leistung) { fehler = 'Bitte wählen Sie eine Dienstleistung.'; fokus = 'tf-leistung'; }
     else if (TF.maPflicht && !mitarbeiter) { fehler = 'Bitte wählen Sie einen Mitarbeiter.'; fokus = 'tf-ma'; }
     else if (!datum) { fehler = 'Bitte wählen Sie ein Datum.'; fokus = 'tf-datum'; }
     else if (!uhrzeit) { fehler = 'Bitte wählen Sie eine Uhrzeit.'; fokus = 'tf-uhr'; }
     else if (datum < j.heute || (datum === j.heute && uhrzeit < j.uhr)) { fehler = 'Bitte wählen Sie einen Zeitpunkt in der Zukunft.'; fokus = 'tf-datum'; }
     if (fehler) { msg.textContent = fehler; $(fokus).focus(); return; }
-    TF.body = { name, telefon: tel, leistung, mitarbeiter, datum, uhrzeit, bestaetigt: false };
+    TF.body = { name, telefon: tel, email: mail, leistung, mitarbeiter, datum, uhrzeit, bestaetigt: false };
     tfSenden(false);
   }
 
