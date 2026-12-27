@@ -130,8 +130,11 @@ button.kpi{cursor:pointer}
 .rr-tel{margin-top:6px;display:inline-block;font-size:18px;font-weight:600;padding:10px 0}
 
 /* Termin eintragen */
-.tf-neu{margin:18px 0 0}
-.tf-neu .btn{min-width:240px}
+.tf-neu{margin:18px 0 0;display:flex;gap:10px;flex-wrap:wrap}
+.ab-zeile{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:8px}
+.ab-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.ab-kopf{margin-top:18px}
+.tf-neu .btn{min-width:170px}
 .tf-fenster{position:fixed;inset:0;z-index:50;display:flex;padding:16px;background:rgba(4,6,14,.8);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .tf-karte{width:100%;max-width:520px;margin:auto;border-radius:24px;padding:24px 20px;background:#0E1330;border:1px solid var(--line);color-scheme:dark}
 .tf-karte h2{font-size:26px;margin-bottom:6px}
@@ -274,7 +277,7 @@ button.kpi{cursor:pointer}
 
     <div class="msg" id="board-msg" role="status"></div>
 
-    <div class="tf-neu" id="tf-neu"><button class="btn btn-p" type="button" id="tf-oeffnen">Termin eintragen</button></div>
+    <div class="tf-neu" id="tf-neu"><button class="btn btn-p" type="button" id="tf-oeffnen">Termin eintragen</button><button class="btn btn-g" type="button" id="ab-oeffnen">Abwesenheit eintragen</button></div>
 
     <section class="panel" id="p-termine" role="tabpanel" aria-labelledby="t-termine"></section>
     <section class="panel" id="p-kunden" role="tabpanel" aria-labelledby="t-kunden" hidden>
@@ -340,6 +343,30 @@ button.kpi{cursor:pointer}
           <a class="btn btn-g" id="tf-anruf" href="#" hidden>Kunde zurückrufen</a>
         </div>
       </div>
+    </div>
+  </div>
+
+  <div class="tf-fenster" id="ab-fenster" hidden>
+    <div class="tf-karte glass" role="dialog" aria-modal="true" aria-labelledby="ab-titel">
+      <h2 id="ab-titel">Abwesenheit eintragen</h2>
+      <p class="ta-info">Tragen Sie ein, wann ein Mitarbeiter oder der ganze Betrieb nicht da ist (Urlaub, krank, früher Feierabend). In dieser Zeit werden keine Termine mehr gebucht, auch nicht über den Chat.</p>
+      <div class="tf-feld"><label class="dfld" for="ab-ma">Wer ist nicht da?</label><select class="inp" id="ab-ma"></select></div>
+      <div class="tf-zeile">
+        <div class="tf-feld"><label class="dfld" for="ab-vd">Von (Datum)</label><input class="inp" id="ab-vd" type="date"></div>
+        <div class="tf-feld"><label class="dfld" for="ab-vt">Uhrzeit (leer = ganztägig)</label><input class="inp" id="ab-vt" type="time"></div>
+      </div>
+      <div class="tf-zeile">
+        <div class="tf-feld"><label class="dfld" for="ab-bd">Bis (Datum)</label><input class="inp" id="ab-bd" type="date"></div>
+        <div class="tf-feld"><label class="dfld" for="ab-bt">Uhrzeit (leer = ganztägig)</label><input class="inp" id="ab-bt" type="time"></div>
+      </div>
+      <div class="tf-feld"><label class="dfld" for="ab-grund">Grund (freiwillig)</label><input class="inp" id="ab-grund" type="text" maxlength="100" autocomplete="off" placeholder="z. B. Urlaub, krank, früher Feierabend"></div>
+      <div class="msg" id="ab-msg" role="alert"></div>
+      <div class="tf-aktion">
+        <button class="btn btn-g" type="button" id="ab-zu">Schließen</button>
+        <button class="btn btn-p" type="button" id="ab-ok">Eintragen</button>
+      </div>
+      <div class="dfld ab-kopf">Bereits eingetragen</div>
+      <div id="ab-liste"></div>
     </div>
   </div>
 
@@ -1134,6 +1161,115 @@ button.kpi{cursor:pointer}
   $('tf-rueck-zu').addEventListener('click', () => { if (!TF.busy) { tfAnsicht(false); $('tf-name').focus(); } });
   $('tf-datum').addEventListener('change', tfMin);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('tf-fenster').hidden && !TF.busy) tfSchliessen(); });
+
+
+  // ---- Abwesenheiten --------------------------------------------------------
+  const AB = { busy: false, liste: [] };
+  const abZeit = (x) => { const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(x || ''); return m ? { d: m[3] + '.' + m[2] + '.', t: m[4] + ':' + m[5] } : null; };
+  function abBereich(a) {
+    const v = abZeit(a.von), b = abZeit(a.bis);
+    if (!v || !b) return '';
+    const ganz = v.t === '00:00' && b.t === '23:59';
+    if (ganz) return v.d === b.d ? v.d : v.d + ' bis ' + b.d;
+    return v.d + ' ' + v.t + ' bis ' + (v.d === b.d ? '' : b.d + ' ') + b.t + ' Uhr';
+  }
+  function abRender() {
+    const box = $('ab-liste');
+    box.replaceChildren();
+    if (!AB.liste.length) { box.appendChild(el('div', 'leer', 'Keine Abwesenheiten eingetragen.')); return; }
+    AB.liste.forEach((a) => {
+      const zeile = el('div', 'ab-zeile');
+      zeile.appendChild(el('div', 'ab-text', (a.mitarbeiter || 'Ganzer Betrieb') + ': ' + abBereich(a) + (a.grund ? ' (' + a.grund + ')' : '')));
+      const knopf = el('button', 'btn btn-g', 'Löschen');
+      knopf.type = 'button';
+      knopf.addEventListener('click', () => abLoeschen(a.id));
+      zeile.appendChild(knopf);
+      box.appendChild(zeile);
+    });
+  }
+  async function abLaden() {
+    try {
+      const r = await apiRoh({ aktion: 'abwesenheit_liste' });
+      if (r.data && r.data.success === true) { AB.liste = Array.isArray(r.data.abwesenheiten) ? r.data.abwesenheiten : []; abRender(); }
+    } catch (err) {
+      if (err instanceof LoginError) { abSchliessen(); abmelden(err.message); }
+    }
+  }
+  function abMeldung(text, ok) { const m = $('ab-msg'); m.className = ok ? 'msg ok' : 'msg'; m.textContent = text; }
+  async function abOeffnen() {
+    abMeldung('', false);
+    ['ab-vd', 'ab-vt', 'ab-bd', 'ab-bt', 'ab-grund'].forEach((id) => { $(id).value = ''; });
+    const j = tfJetzt();
+    $('ab-vd').min = j.heute; $('ab-bd').min = j.heute;
+    const sel = $('ab-ma');
+    sel.replaceChildren();
+    const o0 = document.createElement('option'); o0.value = ''; o0.textContent = 'Ganzer Betrieb'; sel.appendChild(o0);
+    $('ab-fenster').hidden = false;
+    document.body.style.overflow = 'hidden';
+    AB.liste = []; abRender();
+    try {
+      const r = await apiRoh({ aktion: 'optionen' });
+      const ma = r.data && Array.isArray(r.data.mitarbeiter) ? r.data.mitarbeiter.filter((m) => typeof m === 'string' && m.trim()).map((m) => m.trim()) : [];
+      ma.forEach((n) => { const o = document.createElement('option'); o.value = n; o.textContent = n; sel.appendChild(o); });
+    } catch (err) {
+      if (err instanceof LoginError) { abSchliessen(); abmelden(err.message); return; }
+    }
+    abLaden();
+  }
+  function abSchliessen() {
+    $('ab-fenster').hidden = true;
+    if ($('tf-fenster').hidden && $('ta-fenster').hidden) document.body.style.overflow = '';
+  }
+  async function abSenden() {
+    if (AB.busy) return;
+    const vd = $('ab-vd').value, bd = $('ab-bd').value;
+    const vt = $('ab-vt').value || '00:00', bt = $('ab-bt').value || '23:59';
+    if (!vd || !bd) { abMeldung('Bitte wählen Sie Beginn und Ende.', false); return; }
+    const von = vd + 'T' + vt, bis = bd + 'T' + bt;
+    if (von >= bis) { abMeldung('Das Ende muss nach dem Beginn liegen.', false); return; }
+    AB.busy = true;
+    const ok = $('ab-ok');
+    ok.disabled = true; ok.textContent = 'Einen Moment…';
+    abMeldung('', false);
+    try {
+      const r = await apiRoh({ aktion: 'abwesenheit_anlegen', mitarbeiter: $('ab-ma').value, von, bis, grund: $('ab-grund').value.trim() });
+      const d = r.data;
+      if (d && d.success === true) {
+        ['ab-vd', 'ab-vt', 'ab-bd', 'ab-bt', 'ab-grund'].forEach((id) => { $(id).value = ''; });
+        const k = Array.isArray(d.konflikte) ? d.konflikte : [];
+        let text = 'Abwesenheit eingetragen.';
+        if (k.length) text += ' Achtung: In dieser Zeit gibt es schon ' + k.length + (k.length === 1 ? ' Termin' : ' Termine') + ' (' + k.slice(0, 5).map((x) => String(x.titel || 'Termin').split('|')[0].trim() + ', ' + x.start).join('; ') + '). Bitte verschieben oder stornieren Sie diese.';
+        abMeldung(text, !k.length);
+        await abLaden();
+        lade(true);
+      } else {
+        abMeldung(d && typeof d.fehler === 'string' && d.fehler.trim() ? d.fehler.trim() : TF_FEHLER, false);
+      }
+    } catch (err) {
+      if (err instanceof LoginError) { abSchliessen(); abmelden(err.message); return; }
+      abMeldung(TF_FEHLER, false);
+    }
+    AB.busy = false;
+    ok.disabled = false; ok.textContent = 'Eintragen';
+  }
+  async function abLoeschen(id) {
+    if (AB.busy) return;
+    AB.busy = true;
+    try {
+      const r = await apiRoh({ aktion: 'abwesenheit_loeschen', id: String(id) });
+      if (!(r.data && r.data.success === true)) abMeldung((r.data && r.data.fehler) || TF_FEHLER, false);
+      else abMeldung('Abwesenheit gelöscht.', true);
+      await abLaden();
+    } catch (err) {
+      if (err instanceof LoginError) { abSchliessen(); abmelden(err.message); return; }
+      abMeldung(TF_FEHLER, false);
+    }
+    AB.busy = false;
+  }
+  $('ab-oeffnen').addEventListener('click', abOeffnen);
+  $('ab-zu').addEventListener('click', () => { if (!AB.busy) abSchliessen(); });
+  $('ab-ok').addEventListener('click', abSenden);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('ab-fenster').hidden && !AB.busy) abSchliessen(); });
 
   // ---- Kunden (Stammkunden mit Notiz) ---------------------------------------
   const KD = { export: false, aktiv: false, geladen: false, laden: false, liste: [], fehler: '', suche: '', entwurf: {}, status: {}, busy: {}, offen: {}, zaehler: 0 };
