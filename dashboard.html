@@ -14,6 +14,7 @@
 <link rel="preload" href="fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <style>
+  #vergessen-btn[hidden], #reset-form[hidden] { display: none !important; }
 /* Dashboard für den Betrieb – nutzt die Grundlagen aus styles.css */
 .db{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .db-wrap{width:100%;max-width:880px;margin:0 auto;padding:0 20px}
@@ -229,6 +230,15 @@ button.kpi{cursor:pointer}
       <input class="inp" id="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" required>
       <button class="btn btn-p" type="submit" id="login-btn">Anmelden</button>
       <div class="msg" id="login-msg" role="alert"></div>
+    </form>
+    <button class="btn btn-g" type="button" id="vergessen-btn" style="margin-top:12px;width:100%">PIN vergessen?</button>
+    <form id="reset-form" novalidate hidden>
+      <label class="dfld" for="reset-pin1">Neue PIN (6 bis 10 Ziffern)</label>
+      <input class="inp" id="reset-pin1" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" autocapitalize="off" spellcheck="false" maxlength="10" required>
+      <label class="dfld" for="reset-pin2" style="margin-top:12px">Neue PIN wiederholen</label>
+      <input class="inp" id="reset-pin2" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" autocapitalize="off" spellcheck="false" maxlength="10" required>
+      <button class="btn btn-p" type="submit" id="reset-btn" style="margin-top:14px">Neue PIN speichern</button>
+      <div class="msg" id="reset-msg" role="alert"></div>
     </form>
   </div>
 </section>
@@ -1666,9 +1676,72 @@ button.kpi{cursor:pointer}
   $('logout').addEventListener('click', () => abmelden(''));
   document.addEventListener('visibilitychange', () => { if (!document.hidden && state.pin && !$('board').hidden) lade(true); });
 
+  // ---- PIN vergessen / neue PIN festlegen ------------------------------------
+  // Die neue PIN wird im Browser mit PBKDF2 verschlüsselt; zum Server gehen nur Salz und Prüfwert.
+  const PIN_VERGESSEN_URL = 'https://n8n.termivox.com/webhook/pin-vergessen';
+  const PIN_SETZEN_URL = 'https://n8n.termivox.com/webhook/pin-setzen';
+  const resetToken = (params.get('reset') || '').trim().toLowerCase();
+  const resetModus = urlKundeOk && !adminLink && /^[0-9a-f]{32}$/.test(resetToken);
+
+  function pinHex(buf) { return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join(''); }
+  async function pinZugang(pin) {
+    if (!window.crypto || !crypto.subtle) throw new Error('crypto');
+    const salt = pinHex(crypto.getRandomValues(new Uint8Array(16)));
+    const enc = new TextEncoder();
+    const key = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(salt), iterations: 30000 }, key, 256);
+    return { salt, hash: pinHex(bits) };
+  }
+
+  $('vergessen-btn').addEventListener('click', async () => {
+    const msg = $('login-msg');
+    const id = (mitIdFeld ? $('kunde-id').value : kunde).trim();
+    if (!/^[A-Za-z0-9_-]{3,64}$/.test(id)) { msg.textContent = 'Bitte geben Sie zuerst Ihre Betriebs-ID ein.'; return; }
+    const btn = $('vergessen-btn');
+    btn.disabled = true; msg.textContent = 'Einen Moment…';
+    try {
+      await fetch(PIN_VERGESSEN_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kunde_id: id }) });
+      msg.textContent = 'Wir haben einen Link zum Festlegen einer neuen PIN an die E-Mail-Adresse Ihres Betriebs geschickt (falls eine hinterlegt ist). Bitte schauen Sie auch im Spam-Ordner nach. Der Link ist 60 Minuten gültig.';
+    } catch (err) {
+      msg.textContent = 'Gerade klappt etwas nicht. Bitte versuchen Sie es gleich noch einmal.';
+    }
+    btn.disabled = false;
+  });
+
+  $('reset-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = $('reset-msg');
+    const p1 = $('reset-pin1').value.trim(), p2 = $('reset-pin2').value.trim();
+    if (!/^[0-9]{6,10}$/.test(p1)) { msg.textContent = 'Die PIN besteht nur aus Ziffern und hat 6 bis 10 Stellen.'; $('reset-pin1').focus(); return; }
+    if (p1 !== p2) { msg.textContent = 'Die beiden PINs sind nicht gleich.'; $('reset-pin2').focus(); return; }
+    const btn = $('reset-btn');
+    btn.disabled = true; msg.textContent = 'Wird gespeichert…';
+    try {
+      const zugang = await pinZugang(p1);
+      const res = await fetch(PIN_SETZEN_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kunde_id: urlKunde, token: resetToken, zugang }) });
+      let d = null; try { d = await res.json(); } catch (err) { d = null; }
+      if (res.ok && d && d.success === true) {
+        history.replaceState(null, '', location.pathname + '?kunde=' + encodeURIComponent(urlKunde));
+        $('reset-form').hidden = true; $('login').hidden = false; $('vergessen-btn').hidden = false;
+        $('reset-pin1').value = ''; $('reset-pin2').value = ''; msg.textContent = '';
+        $('gate-text').textContent = 'Ihre neue PIN ist gespeichert. Bitte melden Sie sich jetzt an.';
+        setTimeout(() => $('pin').focus(), 50);
+        return;
+      }
+      msg.textContent = d && typeof d.fehler === 'string' && d.fehler ? d.fehler : 'Das hat nicht geklappt. Bitte fordern Sie einen neuen Link an.';
+    } catch (err) {
+      msg.textContent = err && err.message === 'crypto' ? 'Dieser Browser kann die PIN nicht sicher verschlüsseln. Bitte nutzen Sie einen aktuellen Browser.' : 'Gerade klappt etwas nicht. Bitte versuchen Sie es gleich noch einmal.';
+    }
+    btn.disabled = false;
+  });
+
   // ---- Start ----------------------------------------------------------------
-  if (ohneLink) {
-    $('login').hidden = true;
+  if (resetModus) {
+    $('login').hidden = true; $('vergessen-btn').hidden = true; $('reset-form').hidden = false;
+    $('gate-text').textContent = 'Bitte legen Sie eine neue PIN für Ihr Dashboard fest. Sie besteht nur aus Ziffern (6 bis 10 Stellen).';
+    setTimeout(() => $('reset-pin1').focus(), 50);
+  } else if (ohneLink) {
+    $('login').hidden = true; $('vergessen-btn').hidden = true;
     $('gate-text').textContent = 'Bitte öffnen Sie Ihr Dashboard über den persönlichen Link, den Sie von Termivox erhalten haben.';
   } else if (mitIdFeld) {
     $('kunde-feld').hidden = false;
