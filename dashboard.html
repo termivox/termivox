@@ -380,6 +380,7 @@ button.kpi{cursor:pointer}
           <div class="tf-feld"><label class="dfld" for="ta-uhr">Neue Uhrzeit</label><input class="inp" id="ta-uhr" type="time" required></div>
         </div>
       </div>
+      <label class="ta-mail" style="display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-size:.92rem;line-height:1.4;cursor:pointer"><input type="checkbox" id="ta-mail" checked style="margin-top:3px;flex:none"><span>Kunden per E-Mail informieren (nur wenn eine E-Mail-Adresse hinterlegt ist)</span></label>
       <div class="msg" id="ta-msg" role="alert"></div>
       <div class="tf-aktion">
         <button class="btn btn-g" type="button" id="ta-zu">Zurück</button>
@@ -860,6 +861,7 @@ button.kpi{cursor:pointer}
   function taOeffnen(t, modus) {
     TA.t = t; TA.modus = modus; TA.busy = false; TA.bestaetigt = false;
     $('ta-msg').textContent = '';
+    $('ta-mail').checked = true;
     const verschieben = modus === 'verschieben';
     $('ta-titel').textContent = verschieben ? 'Termin verschieben' : 'Termin stornieren';
     $('ta-info').textContent = verschieben ? taText(t) + '. Bitte wählen Sie den neuen Zeitpunkt.' : taText(t) + '. Soll dieser Termin wirklich storniert werden? Das lässt sich nicht rückgängig machen.';
@@ -888,6 +890,7 @@ button.kpi{cursor:pointer}
     msg.textContent = '';
     const verschieben = TA.modus === 'verschieben';
     const body = { aktion: verschieben ? 'termin_verschieben' : 'termin_stornieren', termin_id: TA.t.id, betrieb: TA.t.betrieb };
+    if (!$('ta-mail').checked) body.benachrichtigen = false;
     if (verschieben) {
       const datum = $('ta-datum').value, uhrzeit = $('ta-uhr').value;
       const j = tfJetzt();
