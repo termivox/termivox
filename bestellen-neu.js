@@ -230,7 +230,8 @@
     var d = st.daten;
     /* Hinweis mit Link zum Einrichtungsformular (Bestellnummer im Link) */
     if (bestellnummer) {
-      $('d-einrichtung-link').setAttribute('href', 'anmelden.html?bestellnummer=' + encodeURIComponent(bestellnummer));
+      var mitBewertung = st.tarif === 'business' || gewaehlteZusaetze().indexOf('bewertung') > -1;
+      $('d-einrichtung-link').setAttribute('href', 'anmelden.html?bestellnummer=' + encodeURIComponent(bestellnummer) + (mitBewertung ? '&bewertung=1' : ''));
       $('d-einrichtung').hidden = false;
     }
     $('d-titel').textContent = 'Geschafft, ' + d.ansprechperson + '.';

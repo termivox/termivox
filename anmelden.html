@@ -127,8 +127,8 @@
     </div>
 
     <div class="glass an-card" id="bewertungSection">
-      <h2>Google-Bewertungslink (nur mit Zusatz Bewertungs-Mail)</h2>
-      <div class="card-sub">Haben Sie die Bewertungs-Mail nach dem Termin gebucht (oder Business), tragen Sie hier den Link zu Ihrer Google-Bewertung ein. Sonst bitte leer lassen.</div>
+      <h2>Google-Bewertungslink</h2>
+      <div class="card-sub">Für die Bewertungs-Mail nach dem Termin: Tragen Sie hier den Link zu Ihrer Google-Bewertung ein.</div>
       <div class="field">
         <label>Link zur Google-Bewertung</label>
         <input type="url" id="bewertungslink" maxlength="300" placeholder="https://g.page/r/...">
@@ -280,6 +280,10 @@
      Dann nur noch die Einrichtung senden, keine neue Bestellung und kein PayPal. */
   const nummerAusLink = (new URLSearchParams(location.search).get('bestellnummer') || '').trim().slice(0, 64);
   const nurEinrichtung = nummerAusLink !== '';
+  /* Das Feld für den Google-Bewertungslink gibt es nur, wenn die Bewertungs-Mail gebucht ist (Zusatz oder Business). */
+  const bewertungSection = document.getElementById('bewertungSection');
+  const mitBewertungAusLink = new URLSearchParams(location.search).get('bewertung') === '1';
+  bewertungSection.style.display = mitBewertungAusLink ? 'block' : 'none';
   if (nurEinrichtung) {
     document.getElementById('bestellFelder').style.display = 'none';
     document.getElementById('bestellRechtliches').style.display = 'none';
@@ -438,6 +442,7 @@
       document.getElementById('mitarbeiterSection').style.display = (tarif === 'professional' || tarif === 'business') ? 'block' : 'none';
       document.getElementById('standortSection').style.display = (tarif === 'business') ? 'block' : 'none';
       document.getElementById('standardKalenderSection').style.display = (tarif === 'starter') ? 'block' : 'none';
+      if (!nurEinrichtung) bewertungSection.style.display = (tarif === 'business') ? 'block' : 'none';
 
       if (dienstZaehler === 0) dienstHinzufuegen();
       if ((tarif === 'professional' || tarif === 'business') && mitarbeiterZaehler === 0) mitarbeiterHinzufuegen();
