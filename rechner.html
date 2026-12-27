@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rechner: Was kosten verpasste Anfragen? – Termivox</title>
+<meta name="description" content="Rechnen Sie mit Ihren eigenen Zahlen aus, was verpasste Anrufe und kurzfristige Absagen Ihren Betrieb im Monat kosten können.">
+<meta name="theme-color" content="#060913">
+<link rel="canonical" href="https://termivox.com/rechner.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Termivox">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Was kosten verpasste Anfragen? Rechner – Termivox">
+<meta property="og:description" content="Rechnen Sie mit Ihren eigenen Zahlen aus, was verpasste Anrufe und Absagen Ihren Betrieb kosten können.">
+<meta property="og:url" content="https://termivox.com/rechner.html">
+<meta property="og:image" content="https://termivox.com/icon-512.png">
+<meta property="og:image:alt" content="Termivox-Logo">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/termivox-logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="index-neu.css">
+<link rel="stylesheet" href="bestellen-neu.css">
+<link rel="stylesheet" href="seiten.css">
+<noscript><style>.menu-btn{display:none!important}</style></noscript>
+<noscript><style>.fq-a[hidden]{display:block!important}</style></noscript>
+<script src="script.js" defer></script>
+</head>
+<body data-page="rechner">
+<div class="page">
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<div class="prog" aria-hidden="true"></div>
+
+<div class="zurueck-leiste"><a class="zurueck" href="index.html"><span aria-hidden="true">←</span> Startseite</a></div>
+
+<header class="navw">
+  <div class="nav">
+    <a class="logo" href="branchen/index.html" aria-label="Termivox – Startseite"><img src="termivox-logo.svg" alt="" width="28" height="28">Termivox</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="hauptmenue"><span class="menu-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menü</button>
+    <nav class="nav-links" id="hauptmenue" aria-label="Hauptmenü">
+      <ul>
+        <li><a href="branchen/index.html">Start</a></li>
+        <li><a href="funktionen.html">Funktionen</a></li>
+        <li><a href="branchen/index.html" >Branchen</a></li>
+        <li><a href="preise.html">Preise</a></li>
+        <li><a href="demo.html">Demo</a></li>
+      </ul>
+      <div class="nav-extra">
+        <a class="btn btn-g btn-s" href="dashboard.html">Login</a>
+        <a class="btn btn-p btn-s" href="bestellen.html">Kostenlos testen</a>
+      </div>
+    </nav>
+    <div class="nav-act">
+      <a class="btn btn-g btn-s" href="dashboard.html">Login</a>
+      <a class="btn btn-p btn-s" href="bestellen.html">Kostenlos testen</a>
+    </div>
+  </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+
+<section class="wrap tx-top">
+  <div class="badge">Rechner</div>
+  <h1 class="h h2big">Was kosten verpasste Anfragen?</h1>
+  <p class="sub">Tragen Sie Ihre eigenen Zahlen ein. Der Rechner zeigt, welcher Umsatz im Monat liegen bleiben kann, wenn Anfragen unbeantwortet bleiben oder Termine kurzfristig ausfallen. Es ist eine Überschlagsrechnung, kein Versprechen.</p>
+</section>
+
+<div class="wrap abschnitt"><div class="tx">
+  <div class="glass tx-card" id="rechner">
+    <h2 class="h" style="margin-top:0">Ihre Zahlen</h2>
+    <p><label for="r-preis">Durchschnittlicher Preis pro Termin (€)</label><br><input id="r-preis" type="number" inputmode="decimal" min="0" value="45" style="width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:inherit;font-size:16px"></p>
+    <p><label for="r-verpasst">Verpasste Anfragen pro Woche (Anrufe, Nachrichten ohne Antwort)</label><br><input id="r-verpasst" type="number" inputmode="numeric" min="0" value="5" style="width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:inherit;font-size:16px"></p>
+    <p><label for="r-quote">Davon hätten ungefähr so viele Prozent gebucht</label><br><input id="r-quote" type="number" inputmode="numeric" min="0" max="100" value="50" style="width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:inherit;font-size:16px"></p>
+    <p><label for="r-absagen">Kurzfristige Absagen pro Woche, die leer bleiben</label><br><input id="r-absagen" type="number" inputmode="numeric" min="0" value="2" style="width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:inherit;font-size:16px"></p>
+    <p><label for="r-neu">Davon könnten Sie pro Woche neu vergeben</label><br><input id="r-neu" type="number" inputmode="numeric" min="0" value="1" style="width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:inherit;font-size:16px"></p>
+  </div>
+  <div class="glass tx-card" aria-live="polite">
+    <h2 class="h" style="margin-top:0">Ergebnis</h2>
+    <p style="font-size:34px;font-weight:700;margin:0" id="r-summe">–</p>
+    <p id="r-text" style="margin-top:6px">pro Monat, die rechnerisch liegen bleiben können.</p>
+    <p id="r-vergleich"></p>
+    <p style="margin-bottom:0"><a class="btn btn-p" href="bestellen.html">Erster Monat kostenlos</a></p>
+  </div>
+  <p class="p-note">Rechnung: (verpasste Anfragen × Quote + zurückgewonnene Absagen) × Preis × 4,33 Wochen. Die Ergebnisse hängen allein von Ihren Eingaben ab. Termivox beantwortet Anfragen im Chat, ob daraus Buchungen werden, hängt von Ihrem Betrieb ab. Es wird nichts gespeichert oder übertragen.</p>
+</div></div>
+
+<script>
+(function(){
+  function v(id){var x=parseFloat(String(document.getElementById(id).value).replace(',','.'));return isFinite(x)&&x>0?x:0;}
+  function eur(n){return Math.round(n).toLocaleString('de-DE')+' €';}
+  function rechne(){
+    var q=Math.min(v('r-quote'),100)/100;
+    var neu=Math.min(v('r-neu'),v('r-absagen'));
+    var woche=(v('r-verpasst')*q+neu)*v('r-preis');
+    var monat=woche*4.33;
+    document.getElementById('r-summe').textContent=eur(monat);
+    var tarif=49;
+    var el=document.getElementById('r-vergleich');
+    if(monat>0){
+      el.textContent='Zum Vergleich: Der Tarif Starter kostet 49 € im Monat. Schon '+(Math.ceil(tarif/Math.max(v('r-preis'),1)))+' zusätzliche Termine im Monat zu diesem Preis würden ihn decken.';
+    } else { el.textContent=''; }
+  }
+  ['r-preis','r-verpasst','r-quote','r-absagen','r-neu'].forEach(function(id){document.getElementById(id).addEventListener('input',rechne);});
+  rechne();
+})();
+</script>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-g">
+      <div class="foot-about">
+        <a class="logo" href="branchen/index.html" aria-label="Termivox – Startseite"><img src="termivox-logo.svg" alt="" width="28" height="28">Termivox</a>
+        <p>Der KI-Terminassistent, der Anfragen beantwortet, während Sie arbeiten.</p>
+      </div>
+      <nav aria-labelledby="fh-produkt">
+        <h2 class="foot-h" id="fh-produkt">Produkt</h2>
+        <ul class="foot-l">
+          <li><a href="funktionen.html">Funktionen</a></li>
+          <li><a href="branchen/index.html">Branchen</a></li>
+          <li><a href="preise.html">Preise</a></li>
+          <li><a href="bestellen.html">Bestellen</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="fh-unternehmen">
+        <h2 class="foot-h" id="fh-unternehmen">Unternehmen</h2>
+        <ul class="foot-l">
+          <li><a href="ueber-uns.html">Über uns</a></li>
+          <li><a href="support.html">Support</a></li>
+          <li><a href="hilfe.html">Hilfe für Betriebe</a></li>
+          <li><a href="mailto:termivox@gmail.com">Kontakt</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="fh-recht">
+        <h2 class="foot-h" id="fh-recht">Rechtliches</h2>
+        <ul class="foot-l">
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="agb.html">AGB</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="foot-hinweis">Das Angebot richtet sich ausschließlich an Unternehmer.</p>
+    <div class="foot-b">
+      <span>© 2026 Termivox. Alle Rechte vorbehalten.</span>
+      <span>Made for Salons, Studios &amp; Handwerk.</span>
+    </div>
+    <svg class="giant" viewBox="0 0 1000 190" aria-hidden="true" focusable="false"><defs><linearGradient id="giant-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".85" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><text x="500" y="182" text-anchor="middle" textLength="990" lengthAdjust="spacingAndGlyphs" fill="url(#giant-g)">Termivox</text></svg>
+  </div>
+</footer>
+</div>
+</body>
+</html>
