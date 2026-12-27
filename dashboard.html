@@ -822,7 +822,7 @@ button.kpi{cursor:pointer}
   }
 
   // ---- Termin verschieben / stornieren ---------------------------------------
-  const TA = { busy: false, t: null, modus: '' };
+  const TA = { busy: false, t: null, modus: '', bestaetigt: false };
 
   function taText(t) {
     const z = zeit(t.start);
@@ -831,7 +831,7 @@ button.kpi{cursor:pointer}
   }
 
   function taOeffnen(t, modus) {
-    TA.t = t; TA.modus = modus; TA.busy = false;
+    TA.t = t; TA.modus = modus; TA.busy = false; TA.bestaetigt = false;
     $('ta-msg').textContent = '';
     const verschieben = modus === 'verschieben';
     $('ta-titel').textContent = verschieben ? 'Termin verschieben' : 'Termin stornieren';
@@ -867,6 +867,7 @@ button.kpi{cursor:pointer}
       if (!datum || !uhrzeit) { msg.textContent = 'Bitte wählen Sie Datum und Uhrzeit.'; return; }
       if (datum < j.heute || (datum === j.heute && uhrzeit < j.uhr)) { msg.textContent = 'Bitte wählen Sie einen Zeitpunkt in der Zukunft.'; return; }
       body.datum = datum; body.uhrzeit = uhrzeit;
+      if (TA.bestaetigt) body.bestaetigt = true;
     }
     TA.busy = true;
     const ok = $('ta-ok');
@@ -876,6 +877,13 @@ button.kpi{cursor:pointer}
       const r = await apiRoh(body);
       const d = r.data;
       if (d && d.success === true) { taSchliessen(); await lade(true); return; }
+      if (d && d.rueckfrage === true && verschieben) {
+        const w = (Array.isArray(d.warnungen) ? d.warnungen : []).filter((x) => x != null && String(x).trim()).join(' ');
+        msg.textContent = (w ? w + ' ' : '') + (d.hinweis || 'Trotzdem verschieben?');
+        TA.bestaetigt = true;
+        TA.busy = false; ok.disabled = false; ok.textContent = 'Trotzdem verschieben';
+        return;
+      }
       msg.textContent = d && typeof d.fehler === 'string' && d.fehler.trim() ? d.fehler.trim() : 'Gerade klappt etwas nicht. Bitte versuchen Sie es gleich noch einmal.';
     } catch (err) {
       if (err instanceof LoginError) { taSchliessen(); abmelden(err.message); return; }
@@ -1117,6 +1125,7 @@ button.kpi{cursor:pointer}
   }
 
   $('tf-oeffnen').addEventListener('click', tfOeffnen);
+  ['ta-datum', 'ta-uhr'].forEach((id) => $(id).addEventListener('input', () => { if (TA.bestaetigt) { TA.bestaetigt = false; $('ta-msg').textContent = ''; $('ta-ok').textContent = 'Verschieben'; } }));
   $('ta-zu').addEventListener('click', () => { if (!TA.busy) taSchliessen(); });
   $('ta-ok').addEventListener('click', taSenden);
   $('tf-form').addEventListener('submit', (e) => { e.preventDefault(); tfPruefeUndSende(); });
