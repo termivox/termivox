@@ -167,6 +167,19 @@
       <button type="button" class="add-btn" id="addMitarbeiterBtn">+ Mitarbeiter hinzufügen</button>
     </div>
 
+    <div class="glass an-card" id="zugangKarte">
+      <h2>Ihr Zugang zum Dashboard</h2>
+      <div class="card-sub">Das Dashboard ist Ihre persönliche Übersicht: Dort sehen Sie alle Termine Ihres Betriebs, tragen Termine selbst ein, verschieben oder stornieren sie und sehen, was der Chat-Assistent für Sie gebucht hat. Zum Anmelden brauchen Sie die PIN, die Sie hier festlegen. Wählen Sie bitte eine PIN nur aus Zahlen (6 bis 10 Ziffern), die nicht leicht zu erraten ist. Sie wird verschlüsselt gespeichert, wir können sie nicht lesen. Bitte merken Sie sich die PIN gut.</div>
+      <div class="field">
+        <label for="pin1">PIN (6 bis 10 Ziffern)</label>
+        <input type="password" id="pin1" inputmode="numeric" pattern="[0-9]{6,10}" minlength="6" maxlength="10" autocomplete="new-password" required>
+      </div>
+      <div class="field">
+        <label for="pin2">PIN wiederholen</label>
+        <input type="password" id="pin2" inputmode="numeric" pattern="[0-9]{6,10}" minlength="6" maxlength="10" autocomplete="new-password" required>
+      </div>
+    </div>
+
     <div class="glass an-card" id="bestellRechtliches">
       <h2>Bestellung</h2>
       <div class="card-sub">Monat 1 ist kostenlos, heute wird nichts abgebucht. Alle Preise ohne Umsatzsteuer (Kleinunternehmerregelung nach § 19 UStG). Zahlung über PayPal. Jederzeit kündbar, die Kündigung wirkt zum Ende des laufenden Monats.</div>
@@ -464,6 +477,17 @@
     btn.textContent = an ? text : (nurEinrichtung ? 'Angaben absenden' : 'Weiter zu PayPal');
   }
 
+  /* Dashboard-PIN: wird im Browser mit PBKDF2 (SHA-256, 30000 Runden) verschlüsselt. Zum Server gehen nur Salz und Prüfwert, nie die PIN. */
+  function hex(buf) { return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join(''); }
+  async function pinZugang(pin) {
+    if (!window.crypto || !crypto.subtle) throw new Error('crypto');
+    const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+    const enc = new TextEncoder();
+    const key = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(salt), iterations: 30000 }, key, 256);
+    return { salt, hash: hex(bits) };
+  }
+
   function wert(id, max) { return String(document.getElementById(id).value || '').replace(/\s+/g, ' ').trim().slice(0, max); }
 
   /* Bestellung anlegen (gleiche Felder und Endpunkt wie bestellen-neu.js).
@@ -559,7 +583,12 @@
     }
     st.tarif = tarif;
     zeigeFehler('');
+    const pin1 = document.getElementById('pin1').value, pin2 = document.getElementById('pin2').value;
+    if (!/^[0-9]{6,10}$/.test(pin1)) { zeigeFehler('Bitte wählen Sie eine PIN aus 6 bis 10 Ziffern (nur Zahlen).'); document.getElementById('pin1').focus(); return; }
+    if (pin1 !== pin2) { zeigeFehler('Die beiden PINs sind nicht gleich. Bitte geben Sie sie noch einmal ein.'); document.getElementById('pin2').focus(); return; }
     setBusy(true, 'Wird gesendet…');
+    let zugang;
+    try { zugang = await pinZugang(pin1); } catch (err) { zeigeFehler('Die PIN konnte in Ihrem Browser nicht verschlüsselt werden. Bitte nutzen Sie einen aktuellen Browser.'); setBusy(false); return; }
 
     const salonName = document.getElementById('salonName').value;
     if (!st.kundenId || st.kundenName !== salonName) {
@@ -614,7 +643,7 @@
 
       /* 2) Angaben zur Einrichtung senden */
       schritt = 'einrichtung';
-      const d = await post(URL_EINRICHTUNG, { bestellnummer, salon, dienstleistungen, mitarbeiter });
+      const d = await post(URL_EINRICHTUNG, { bestellnummer, salon, dienstleistungen, mitarbeiter, zugang });
 
       /* 3) Nur bei status "ok" weiter, sonst freundliche Meldung und NICHT zu PayPal */
       if (!d || d.status !== 'ok') {
