@@ -153,6 +153,7 @@
     <div class="glass an-card" id="dienstleistungenSection">
       <h2>Ihre Dienstleistungen</h2>
       <div class="card-sub">Preise und Dauer, wie sie später im Chat genannt werden.</div>
+      <div id="vorlageBox" style="display:none;margin-bottom:12px"><button type="button" class="add-btn" id="vorlageBtn" style="border-style:solid"></button><div class="card-sub" style="margin-top:6px">Wir tragen Namen und Dauer vor. Bitte passen Sie alles an Ihren Betrieb an und tragen Sie Ihre eigenen Preise ein. Nicht passende Zeilen löschen Sie mit dem ✕.</div></div>
       <div id="dienstleistungenListe"></div>
       <button type="button" class="add-btn" id="addDienstBtn">+ Dienstleistung hinzufügen</button>
     </div>
@@ -320,7 +321,7 @@
 
   let dienstZaehler = 0;
   const dienstListe = document.getElementById('dienstleistungenListe');
-  function dienstHinzufuegen() {
+  function dienstHinzufuegen(vorgabe) {
     dienstZaehler++;
     const id = 'dienst_' + dienstZaehler;
     const div = document.createElement('div');
@@ -344,8 +345,50 @@
       </div>
     `;
     dienstListe.appendChild(div);
+    if (vorgabe && typeof vorgabe.name === 'string') {
+      div.querySelector('.dienst-name').value = vorgabe.name;
+      div.querySelector('.dienst-dauer').value = vorgabe.dauer;
+    }
   }
-  document.getElementById('addDienstBtn').addEventListener('click', dienstHinzufuegen);
+  document.getElementById('addDienstBtn').addEventListener('click', function () { dienstHinzufuegen(); });
+
+  // Vorschläge je Branche: nur Name und Dauer, der Preis bleibt leer und muss eingetragen werden.
+  const VORLAGEN = {
+    'Friseursalon': [['Damenhaarschnitt',60],['Herrenhaarschnitt',30],['Kinderhaarschnitt',30],['Waschen und Föhnen',45],['Färben',120],['Strähnen',150],['Bart trimmen',20]],
+    'Kosmetikstudio': [['Gesichtsbehandlung',60],['Wimpernverlängerung',90],['Augenbrauen zupfen und färben',30],['Maniküre',45],['Pediküre',60],['Make-up',45],['Waxing',30]],
+    'Nagelstudio': [['Neumodellage',90],['Auffüllen',75],['Shellac-Maniküre',60],['Maniküre',45],['Pediküre',60],['Nageldesign',30]],
+    'Massage': [['Klassische Massage 30 Min.',30],['Klassische Massage 60 Min.',60],['Rückenmassage',30],['Ganzkörpermassage',60],['Hot-Stone-Massage',75]],
+    'Physiotherapie': [['Krankengymnastik',30],['Manuelle Therapie',30],['Massage',20],['Erstbefund',45],['Lymphdrainage',45]],
+    'Handwerk': [['Beratungstermin vor Ort',60],['Kostenvoranschlag',45],['Reparaturtermin',90],['Wartung',60]],
+    'Praxis': [['Erstgespräch',45],['Folgetermin',30],['Beratung',20],['Kontrolltermin',15]],
+    'Fitnessstudio': [['Probetraining',60],['Einweisung',45],['Personal Training',60],['Beratungsgespräch',30]],
+    'Autowerkstatt': [['Inspektion',120],['Ölwechsel',60],['Reifenwechsel',45],['Fehlerdiagnose',60],['Termin zur Hauptuntersuchung',60]]
+  };
+  const vorlageBox = document.getElementById('vorlageBox');
+  const vorlageBtn = document.getElementById('vorlageBtn');
+  function vorlageAktualisieren() {
+    const b = document.getElementById('branche').value;
+    if (VORLAGEN[b]) {
+      vorlageBtn.textContent = 'Typische Leistungen für ' + b + ' einfügen';
+      vorlageBox.style.display = 'block';
+    } else {
+      vorlageBox.style.display = 'none';
+    }
+  }
+  document.getElementById('branche').addEventListener('change', vorlageAktualisieren);
+  vorlageBtn.addEventListener('click', function () {
+    const liste = VORLAGEN[document.getElementById('branche').value];
+    if (!liste) return;
+    Array.from(dienstListe.querySelectorAll('.dienst-row')).forEach(function (r) {
+      if (!r.querySelector('.dienst-name').value.trim()) r.remove();
+    });
+    const vorhanden = Array.from(dienstListe.querySelectorAll('.dienst-name')).map(function (i) { return i.value.trim().toLowerCase(); });
+    liste.forEach(function (e) {
+      if (vorhanden.indexOf(e[0].toLowerCase()) === -1) dienstHinzufuegen({ name: e[0], dauer: e[1] });
+    });
+    aktualisiereMitarbeiterCheckboxen();
+    vorlageBox.style.display = 'none';
+  });
 
   let mitarbeiterZaehler = 0;
   const mitarbeiterListe = document.getElementById('mitarbeiterListe');
