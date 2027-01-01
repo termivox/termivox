@@ -287,7 +287,7 @@ button.kpi{cursor:pointer}
 
     <div class="msg" id="board-msg" role="status"></div>
 
-    <div class="tf-neu" id="tf-neu"><button class="btn btn-p" type="button" id="tf-oeffnen">Termin eintragen</button><button class="btn btn-g" type="button" id="ab-oeffnen">Abwesenheit eintragen</button><button class="btn btn-g" type="button" id="tg-oeffnen" hidden>Heute: Verspätung / Ausfall</button></div>
+    <div class="tf-neu" id="tf-neu"><button class="btn btn-p" type="button" id="tf-oeffnen">Termin eintragen</button><button class="btn btn-g" type="button" id="ab-oeffnen">Abwesenheit eintragen</button><button class="btn btn-g" type="button" id="tg-oeffnen" hidden>Verspätung / Ausfall melden</button></div>
 
     <section class="panel" id="p-termine" role="tabpanel" aria-labelledby="t-termine"></section>
     <section class="panel" id="p-kunden" role="tabpanel" aria-labelledby="t-kunden" hidden>
@@ -384,9 +384,11 @@ button.kpi{cursor:pointer}
   <div class="tf-fenster" id="tg-fenster" hidden>
     <div class="tf-karte glass" role="dialog" aria-modal="true" aria-labelledby="tg-titel">
       <h2 id="tg-titel">Kunden von heute informieren</h2>
-      <p class="ta-info">Alle Kunden mit einem Termin später am heutigen Tag bekommen eine E-Mail (nur wenn eine E-Mail-Adresse hinterlegt ist).</p>
+      <p class="ta-info">Alle Kunden mit einem Termin am gewählten Tag (heute: nur noch kommende Termine) bekommen eine E-Mail (nur wenn eine E-Mail-Adresse hinterlegt ist).</p>
       <div class="tf-feld"><label class="dfld" for="tg-art">Was ist passiert?</label>
         <select class="inp" id="tg-art"><option value="verspaetung">Wir sind später dran</option><option value="krank">Heute fallen Termine aus</option></select></div>
+      <div class="tf-feld"><label class="dfld" for="tg-tag">Für welchen Tag?</label>
+        <select class="inp" id="tg-tag"><option value="heute">Heute</option><option value="morgen">Morgen</option></select></div>
       <div class="tf-feld" id="tg-min-box"><label class="dfld" for="tg-min">Wie viele Minuten später?</label>
         <select class="inp" id="tg-min"><option>10</option><option selected>15</option><option>20</option><option>30</option><option>45</option><option>60</option><option>90</option></select></div>
       <label style="display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-size:.92rem;line-height:1.4;cursor:pointer"><input type="checkbox" id="tg-test" checked style="margin-top:3px;flex:none"><span>Testmodus: nur eine Probe-Mail an Termivox, keine Mail an Kunden</span></label>
@@ -1316,7 +1318,7 @@ button.kpi{cursor:pointer}
       busy = true; $('tg-ok').disabled = true; msg.textContent = 'Wird gesendet …';
       try {
         const res = await fetch(TAG_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ kunde_id: kunde, pin: state.pin, aktion: art(), minuten: parseInt($('tg-min').value, 10), test: $('tg-test').checked }) });
+          body: JSON.stringify({ kunde_id: kunde, pin: state.pin, aktion: art(), minuten: parseInt($('tg-min').value, 10), test: $('tg-test').checked, tag: $('tg-tag').value }) });
         let d = null; try { d = await res.json(); } catch (e) { /* leer */ }
         if (!res.ok || !d || d.success !== true) throw new Error('fehler');
         msg.textContent = d.mails + ' Mail(s) gesendet.' + (d.ohne_mail ? ' ' + d.ohne_mail + ' Kunde(n) ohne E-Mail-Adresse bitte anrufen.' : '');
