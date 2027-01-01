@@ -391,6 +391,7 @@ button.kpi{cursor:pointer}
         <select class="inp" id="tg-tag"><option value="heute">Heute</option><option value="morgen">Morgen</option></select></div>
       <div class="tf-feld" id="tg-min-box"><label class="dfld" for="tg-min">Wie viele Minuten später?</label>
         <select class="inp" id="tg-min"><option>10</option><option selected>15</option><option>20</option><option>30</option><option>45</option><option>60</option><option>90</option></select></div>
+      <label id="tg-storno-box" style="display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-size:.92rem;line-height:1.4;cursor:pointer" hidden><input type="checkbox" id="tg-storno" checked style="margin-top:3px;flex:none"><span>Termine gleichzeitig absagen (sie verschwinden aus dem Kalender und die Zeiten werden frei)</span></label>
       <label style="display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-size:.92rem;line-height:1.4;cursor:pointer"><input type="checkbox" id="tg-test" checked style="margin-top:3px;flex:none"><span>Testmodus: nur eine Probe-Mail an Termivox, keine Mail an Kunden</span></label>
       <div class="msg" id="tg-msg" role="alert"></div>
       <div class="tf-aktion">
@@ -1309,19 +1310,21 @@ button.kpi{cursor:pointer}
     let busy = false;
     knopf.hidden = false;
     const art = () => $('tg-art').value;
-    $('tg-art').addEventListener('change', () => { $('tg-min-box').hidden = art() !== 'verspaetung'; });
+    const zeigeOpt = () => { $('tg-min-box').hidden = art() !== 'verspaetung'; $('tg-storno-box').hidden = art() !== 'krank'; };
+    $('tg-art').addEventListener('change', zeigeOpt); zeigeOpt();
     knopf.addEventListener('click', () => { msg.textContent = ''; fenster.hidden = false; });
     $('tg-zu').addEventListener('click', () => { if (!busy) fenster.hidden = true; });
     $('tg-ok').addEventListener('click', async () => {
       if (busy || !state.pin) return;
-      if (!window.confirm($('tg-test').checked ? 'Probe-Mail an Termivox senden?' : 'E-Mails jetzt an die Kunden von heute senden?')) return;
+      const storno = art() === 'krank' && $('tg-storno').checked && !$('tg-test').checked;
+      if (!window.confirm($('tg-test').checked ? 'Probe-Mail an Termivox senden? (Im Testmodus wird nichts abgesagt.)' : (storno ? 'Alle Termine des gewählten Tages werden abgesagt und die Kunden per E-Mail informiert. Das kann nicht rückgängig gemacht werden. Fortfahren?' : 'E-Mails jetzt an die Kunden senden?'))) return;
       busy = true; $('tg-ok').disabled = true; msg.textContent = 'Wird gesendet …';
       try {
         const res = await fetch(TAG_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ kunde_id: kunde, pin: state.pin, aktion: art(), minuten: parseInt($('tg-min').value, 10), test: $('tg-test').checked, tag: $('tg-tag').value }) });
+          body: JSON.stringify({ kunde_id: kunde, pin: state.pin, aktion: art(), minuten: parseInt($('tg-min').value, 10), test: $('tg-test').checked, tag: $('tg-tag').value, stornieren: art() === 'krank' && $('tg-storno').checked }) });
         let d = null; try { d = await res.json(); } catch (e) { /* leer */ }
         if (!res.ok || !d || d.success !== true) throw new Error('fehler');
-        msg.textContent = d.mails + ' Mail(s) gesendet.' + (d.ohne_mail ? ' ' + d.ohne_mail + ' Kunde(n) ohne E-Mail-Adresse bitte anrufen.' : '');
+        msg.textContent = d.mails + ' Mail(s) gesendet.' + (d.storniert ? ' ' + d.storniert + ' Termin(e) abgesagt.' : '') + (d.ohne_mail ? ' ' + d.ohne_mail + ' Kunde(n) ohne E-Mail-Adresse bitte anrufen.' : '');
       } catch (e) { msg.textContent = 'Das hat leider nicht geklappt. Bitte später erneut versuchen.'; }
       busy = false; $('tg-ok').disabled = false;
     });
